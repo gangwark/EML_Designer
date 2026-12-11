@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>EML Activity Designer v1.6 · KEEN Framework · ME & AE</title>
+<title>EML Activity Designer v2.0 · KEEN Framework · 10 Engineering Programs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -273,6 +273,24 @@ textarea{resize:vertical;min-height:80px;}
 .step-instructions{background:var(--paper-2);border-left:3px solid var(--sage);padding:13px 17px;margin:14px 0;font-size:14px;line-height:1.55;}
 .step-instructions strong{color:var(--sage);}
 
+/* MULTI-PROGRAM PICKER */
+.disc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));border:2px solid var(--ink);}
+.disc-grid .disc-btn{border-right:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft);padding:14px 16px;min-height:74px;}
+.disc-grid .disc-btn .db-name{font-size:17px;}
+.disc-grid .disc-btn:hover:not(.active-me):not(.active-ae){background:rgba(184,74,31,.05);}
+.disc-grid .disc-btn:focus-visible{outline:3px solid var(--terracotta);outline-offset:-3px;}
+.vl-example{font-size:11.5px;color:var(--ink-soft);line-height:1.4;margin-top:8px;padding-top:8px;border-top:1px dashed var(--rule);}
+.vl-example span{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--terracotta);}
+.vl-card.selected .vl-example{color:rgba(244,239,230,.85);border-top-color:rgba(244,239,230,.3);}
+.vl-card.selected .vl-example span{color:var(--aero-light);}
+.chip .chip-example{font-style:italic;border-top:1px dashed var(--rule);padding-top:5px;margin-top:3px;}
+.rb-note{font-family:'Fraunces',serif;font-style:italic;font-size:12px;color:var(--ink-mute);margin-top:10px;}
+.case-scope{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute);}
+.case-chip .hypo-tag{display:inline-block;font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;border:1px solid currentColor;padding:1px 5px;margin-right:6px;opacity:.85;}
+.case-chip.hypo{border-style:dashed;}
+.case-question{margin-top:12px;background:var(--paper-2);border-left:3px solid var(--gold);padding:11px 15px;font-size:14px;line-height:1.5;}
+.ae-sec .case-question{border-left-color:var(--aero-mid);}
+
 /* LO WORKBENCH */
 .lo-explain{background:var(--paper-2);border:1px solid var(--rule);border-left:4px solid var(--sage);padding:16px 20px;margin-bottom:18px;font-size:14px;line-height:1.6;color:var(--ink-soft);}
 .lo-explain strong{color:var(--sage);}
@@ -328,11 +346,11 @@ textarea{resize:vertical;min-height:80px;}
 
 <header class="masthead">
   <div>
-    <div class="brand-line">KEEN · Entrepreneurial Mindset Learning · ME & AE</div>
+    <div class="brand-line">KEEN · Entrepreneurially Minded Learning · Ten Engineering Programs</div>
     <h1 class="title">EML <em>Activity</em> Designer</h1>
-    <p class="subtitle">Constraint-driven studio for designing rigorous classroom-ready learning experiences in Mechanical and Aerospace Engineering — producing lesson plans and EngineeringUnleashed-ready content cards.</p>
+    <p class="subtitle">Constraint-driven studio for designing rigorous, classroom-ready learning experiences in any undergraduate engineering program — producing lesson plans and EngineeringUnleashed-ready content cards.</p>
   </div>
-  <div class="meta-stamp">Tool ver. <span class="v">1.6</span><br>ME · AE · Unified Setup<br>Powered by Claude</div>
+  <div class="meta-stamp">Tool ver. <span class="v">2.0</span><br>10 Programs · One Workflow<br>Powered by Claude</div>
 </header>
 
 <nav class="stepper" id="stepper">
@@ -349,34 +367,25 @@ textarea{resize:vertical;min-height:80px;}
     <div class="panel-num" id="panelNum1">01</div>
     <div>
       <div class="panel-title">Course Setup</div>
-      <div class="panel-desc">Select your discipline, specialization track, and course details. Your selections shape every section of the generated activity.</div>
+      <div class="panel-desc">Choose your program, then type the course and topic you already teach. Tracks, altitudes, and case hooks are optional prompts to help you recognize possibilities — they never force your course into a list.</div>
     </div>
   </div>
 
-  <!-- DISCIPLINE TOGGLE -->
+  <!-- DISCIPLINE PICKER (10 programs) -->
   <div class="disc-wrap">
-    <div class="disc-label">— Select Discipline</div>
-    <div class="disc-toggle">
-      <button class="disc-btn active-me" id="discBtnME" onclick="setDiscipline('ME')">
-        <span class="db-name">Mechanical Engineering</span>
-        <span class="db-sub">Manufacturing · Thermal-Fluids · Mechanics · Design · Controls</span>
-      </button>
-      <button class="disc-btn" id="discBtnAE" onclick="setDiscipline('AE')">
-        <span class="db-name">Aerospace Engineering</span>
-        <span class="db-sub">Flight Dynamics · Aerodynamics · Structures · GNC · Autonomy</span>
-      </button>
-    </div>
+    <div class="disc-label">— Select Your Program</div>
+    <div class="disc-grid" id="discGrid" role="group" aria-label="Engineering program"></div>
   </div>
 
   <!-- COMMON COURSE FIELDS -->
   <div class="field-grid">
     <div class="field full">
       <label class="flabel">Course Name <span class="req">*</span></label>
-      <input type="text" id="courseName" placeholder="e.g., Manufacturing Processes / Aerodynamics / Strength of Materials" />
+      <input type="text" id="courseName" placeholder="e.g., Hydraulic Engineering / Biomedical Instrumentation / First-Year Engineering Design" />
     </div>
     <div class="field full">
       <label class="flabel">Topic for this Activity <span class="req">*</span></label>
-      <input type="text" id="topic" placeholder="e.g., CNC machining tolerances / Compressible flow & shock waves" />
+      <input type="text" id="topic" placeholder="e.g., Stormwater management / Bioreactor oxygen transfer / Sensor alarm thresholds" />
     </div>
     <div class="field">
       <label class="flabel">Student Level <span class="req">*</span></label>
@@ -396,57 +405,45 @@ textarea{resize:vertical;min-height:80px;}
     </div>
   </div>
 
-  <!-- ME TRACKS (shown when ME selected) -->
-  <div id="meTrackSection" class="section-block">
-    <h3>ME Specialization Track</h3>
-    <div class="h3-meta">Select the track that best matches your course — determines course context, constraint vocabulary, and EML framing · Required</div>
-    <div class="track-grid-3" id="meTrackGrid"></div>
+  <!-- TRACKS (all programs) -->
+  <div id="trackSection" class="section-block">
+    <h3 id="trackHeader">Specialization Track</h3>
+    <div class="h3-meta">Pick the course family closest to yours — shapes examples, constraint vocabulary, and case hooks · Optional but recommended</div>
+    <div class="track-grid-3" id="trackGrid"></div>
   </div>
 
-  <!-- ME SUB-TOPICS (shown after ME track selected) -->
-  <div id="meSubTopicSection" class="section-block" style="display:none;">
-    <h3 id="meSubTopicHeader">Technical Focus Areas</h3>
+  <!-- FOCUS AREAS (after a track is selected) -->
+  <div id="subTopicSection" class="section-block" style="display:none;">
+    <h3 id="subTopicHeader">Technical Focus Areas</h3>
     <div class="h3-meta">Select 1–3 specific topics within this track to focus the activity · Optional but recommended</div>
-    <div class="chip-grid" id="meSubTopicGrid"></div>
+    <div class="chip-grid" id="subTopicGrid"></div>
   </div>
 
-  <!-- AE TRACKS (shown when AE selected) -->
-  <div id="aeTrackSection" class="section-block ae-sec" style="display:none;">
-    <h3>Aerospace Specialization Track</h3>
-    <div class="h3-meta">Select the track that matches your course — determines course context, constraint vocabulary, and EML framing · Required</div>
-    <div class="track-grid-2" id="aeTrackGrid"></div>
-  </div>
-
-  <!-- AE SUB-TOPICS -->
-  <div id="aeSubTopicSection" class="section-block ae-sec" style="display:none;">
-    <h3 id="aeSubTopicHeader">Technical Focus Areas</h3>
-    <div class="h3-meta">Select 1–3 specific aerospace topics within this track · Optional but recommended</div>
-    <div class="chip-grid" id="aeSubTopicGrid"></div>
-  </div>
-
-  <!-- SHARED: VIEW LEVEL (ME + AE) -->
+  <!-- SHARED: VIEW LEVEL -->
   <div id="viewSection" class="section-block" style="display:none;">
     <h3>Design Altitude — 50,000 / 5,000 / 50 ft Framework</h3>
-    <div class="h3-meta">Where does this activity sit in the learning progression? Sets the altitude at which students reason · Optional</div>
+    <div class="h3-meta">Sets the altitude at which students reason — independent of student year · Optional</div>
     <div class="vl-grid" id="viewGrid"></div>
     <div id="courseRefBox"></div>
   </div>
 
-  <!-- SHARED: DESIGN CONTEXT ALIGNMENT (ME + AE) -->
+  <!-- SHARED: DESIGN CONTEXT ALIGNMENT -->
   <div id="themeSection" class="section-block" style="display:none;">
     <h3>Design Context Alignment</h3>
     <div class="h3-meta">Which broader instructional theme does this activity serve? Helps connect a single activity to a larger curricular arc · Optional</div>
     <div class="chip-grid" id="themeGrid"></div>
   </div>
 
-  <!-- SHARED: CASE STUDY HOOK (ME + AE) -->
+  <!-- SHARED: CASE STUDY HOOK -->
   <div id="caseSection" class="section-block" style="display:none;">
     <h3>Engineering Failure / Innovation Case Study Hook</h3>
-    <div class="h3-meta">Anchor the activity in a real failure or innovation to build curiosity and urgency · Optional</div>
+    <div class="h3-meta">Anchor the activity in a decision students must make — real cases or labeled hypothetical scenarios · Optional</div>
+    <div class="case-scope" id="caseScope"></div>
     <div class="case-chips" id="caseChipsGrid"></div>
+    <div class="case-question" id="caseQuestion" style="display:none;"></div>
     <div class="field" style="margin-top:12px;">
       <label class="flabel">Or enter your own <span class="opt">optional</span></label>
-      <input type="text" id="caseCustom" placeholder="e.g., a failure, recall, or innovation from your own field or industry experience" />
+      <input type="text" id="caseCustom" oninput="onCaseCustomInput(this)" placeholder="e.g., a failure, recall, or innovation from your own field or industry experience" />
     </div>
   </div>
 
@@ -542,7 +539,7 @@ textarea{resize:vertical;min-height:80px;}
     <div class="h3-meta" id="constraintMeta">Real boundaries that force trade-offs · Specify all that apply</div>
     <div class="constraint-row"><label>Physical / Material</label><input type="text" id="cPhysical" /></div>
     <div class="constraint-row"><label>Economic / Budget</label><input type="text" id="cEconomic" /></div>
-    <div class="constraint-row"><label>Manufacturing / Tools</label><input type="text" id="cManufacturing" /></div>
+    <div class="constraint-row"><label>Fabrication / Implementation / Tools</label><input type="text" id="cManufacturing" /></div>
     <div class="constraint-row"><label>Time / Iteration Limits</label><input type="text" id="cTime" /></div>
     <div class="constraint-row"><label>Other (regulatory, safety…)</label><input type="text" id="cOther" /></div>
   </div>
@@ -717,7 +714,7 @@ const BLOOM_VERBS = {
 };
 
 // Cue words for the live fusion check in the LO Workbench
-const EM_CUES = ["stakeholder","value","refute","evidence","fail","adapt","question","trade-off","tradeoff","customer","impact","risk","assumption","revise","pivot","iterate","need","benefit","audience","client","defend","opportunit","market","user"];
+const EM_CUES = ["stakeholder","value","refute","evidence","fail","adapt","question","trade-off","tradeoff","customer","impact","risk","assumption","revise","pivot","iterate","need","benefit","audience","client","defend","opportunit","market","user","patient","clinician","operator","resident","community","recommend","justify","decision","manager","regulator"];
 
 // =====================================================================
 // DATA: ME TRACKS & SUB-TOPICS
@@ -862,20 +859,1047 @@ const DESIGN_THEMES = [
 // Shared across both disciplines. Deliberately discipline-agnostic — no course numbers.
 const VIEW_LEVELS = [
   {id:"50k",label:"50,000 ft",tag:"SYSTEM VISION — WHY",desc:"Purpose-level thinking. Why the system exists, who it serves, what value it creates, and what trade-offs society accepts.",example:"Frame the problem, identify stakeholders, and argue why this system is worth building at all."},
-  {id:"5k",label:"5,000 ft",tag:"SYSTEM LOGIC — HOW IT WORKS",desc:"Governing physics and interacting subsystems. The analysis and reasoning that explain why the system behaves as it does.",example:"Apply the governing equations, evaluate margins, and reason about how subsystem choices propagate."},
-  {id:"50ft",label:"50 ft",tag:"IMPLEMENTATION — WHAT ENGINEERS DO",desc:"Concrete execution. Build, measure, simulate, test, and iterate until the design is real and verified.",example:"Fabricate or simulate, instrument the test, collect data, and revise against what the measurement shows."}
+  {id:"5k",label:"5,000 ft",tag:"SYSTEM LOGIC — HOW IT WORKS",desc:"System logic. Governing principles, interfaces, and interacting subsystems — the trade-offs that explain why the system behaves as it does.",example:"Apply the governing equations, evaluate margins, and reason about how subsystem choices propagate."},
+  {id:"50ft",label:"50 ft",tag:"IMPLEMENTATION — WHAT ENGINEERS DO",desc:"Implementation. Build, analyze, measure, simulate, or verify one element until the design is real and checked.",example:"Fabricate or simulate, instrument the test, collect data, and revise against what the measurement shows."}
 ];
+
+// =====================================================================
+// DATA: SHARED DISCIPLINE LIBRARY (10 programs)
+// Curriculum-informed: Wentworth Institute of Technology catalog plus
+// representative U.S. institutions (see source table delivered with v2.0).
+// Case objects: t = title, q = decision / question / trade-off to pose,
+// h = true when the scenario is HYPOTHETICAL (invented for teaching).
+// =====================================================================
+
+// Extras layered onto the migrated v1.6 ME tracks (subtopics, courses and
+// constraint hints are preserved verbatim from ME_TRACKS).
+const ME_EXTRAS = {
+  thermal:{
+    altitude:{"50k":"Who carries the cost and comfort risk when a building or plant runs hot or cold, and what does a good energy system owe them?","5k":"How do heat-exchanger sizing, flow rate, and control strategy trade efficiency against capital cost and resilience?","50ft":"Measure fin or exchanger performance and use the effectiveness data to defend one design to a facilities manager."},
+    cases:[
+      {t:"Texas winter storm grid failure (2021)",q:"Which winterization investments would you require of thermal generating plants, and who should pay for protection against a rare event?"},
+      {t:"Fukushima Daiichi — loss of decay-heat removal (2011)",q:"What passive cooling margin is worth paying for when every active system can fail at once?"},
+      {t:"Cold-climate heat pump adoption",q:"At what outdoor temperature does a heat pump stop creating value for a homeowner compared with a backup system, and how would you show it?"},
+      {t:"Hypothetical: a campus steam loop that loses heat between buildings",q:"Insulate the old line or replace it? Use heat-loss calculations to recommend an option to facilities.",h:true}
+    ]},
+  mechanics:{
+    altitude:{"50k":"Who is harmed when a structure or component fails, and what margin of safety does the public reasonably expect?","5k":"How do load paths, connections, and material choice interact, and where does a small change alter the whole system?","50ft":"Test specimens, compare measured and predicted stress or deflection, and defend a design change with the data."},
+    cases:[
+      {t:"Hyatt Regency walkway collapse (1981)",q:"A connection detail was changed during construction. Who should have recalculated it, and what check would have caught the doubled load?"},
+      {t:"Silver Bridge eyebar failure (1967)",q:"When a single fractured member can drop a whole bridge, how should designers weigh redundancy against cost and weight?"},
+      {t:"Big Dig ceiling collapse — adhesive anchor creep (2006)",q:"The anchor held at installation but crept under sustained load. What test would have exposed long-term behavior before people were at risk?"},
+      {t:"OceanGate Titan — composite pressure hull (2023)",q:"What evidence should a novel pressure-vessel design be required to produce before carrying passengers?"}
+    ]},
+  manufacturing:{
+    altitude:{"50k":"Which customers and workers benefit when a process gets faster, cheaper, or more consistent, and who absorbs the risk?","5k":"How do tolerance, process choice, and inspection strategy trade cost against quality and throughput?","50ft":"Machine or print parts, measure them, compute capability, and recommend a process change from the data."},
+    cases:[
+      {t:"Toyota Production System — waste reduction as value creation",q:"Which of the seven wastes in your own lab process is costing the most, and what evidence would convince a supervisor to fix it?"},
+      {t:"GE additive fuel nozzle — about 20 parts consolidated into one",q:"When does consolidating parts through additive manufacturing create enough value to justify new qualification costs?"},
+      {t:"Semiconductor shortage of 2021",q:"How much single-source supply risk should a manufacturer accept to keep unit cost low?"},
+      {t:"Hypothetical: a supplier offers a cheaper part with a wider tolerance",q:"Accept or reject? Run a tolerance stack-up and defend the decision to purchasing and quality.",h:true}
+    ]},
+  design:{
+    altitude:{"50k":"What need does the product meet, for whom, and what would make a user choose it over doing nothing?","5k":"How do requirements, subsystem choices, and failure modes trade against cost, mass, and manufacturability?","50ft":"Model, simulate, or prototype the critical part, verify it against a requirement, and justify the design decision."},
+    cases:[
+      {t:"Dyson cyclonic vacuum — 5,127 prototypes",q:"How do you decide when one more prototype iteration is worth its cost?"},
+      {t:"Therac-25 radiation therapy accidents (1985–87)",q:"Hardware interlocks were replaced by software checks. How should a design team decide which safety functions must stay physical?"},
+      {t:"Ford Pinto fuel-system controversy",q:"When a safety improvement costs money per unit, what decision process and evidence should a design team use, and who should be in the room?"},
+      {t:"Hypothetical: a bracket passes FEA but fails a drop test",q:"Trust the model or the test? Identify the modeling assumption that broke and redesign.",h:true}
+    ]},
+  mechatronics:{
+    altitude:{"50k":"What should an automated system decide on its own, and what should stay with the human operator?","5k":"How do sensor choice, controller authority, and actuator limits interact, and where can one bad signal mislead the system?","50ft":"Wire, code, and tune a controller, measure its response, and defend the tuning choice with data."},
+    cases:[
+      {t:"Boeing 737 MAX MCAS — single-sensor authority (2018–2019)",q:"How many independent sensors should an automatic control function need before it can override a human, and who decides?"},
+      {t:"Driver-assistance systems and driver expectation",q:"What should a system communicate to a user about what it cannot sense?"},
+      {t:"Warehouse mobile robotics (Kiva/Amazon)",q:"Who gains and who loses when robots move the shelves instead of people walking to them?"},
+      {t:"Hypothetical: a conveyor jam detector with too many false trips",q:"Raise the threshold or add a second sensor? Use measured signal data to recommend a change.",h:true}
+    ]}
+};
+
+const AE_EXTRAS = {
+  fluids:{
+    altitude:{"50k":"Who benefits from faster or cleaner flight, and who bears the noise, emissions, and risk?","5k":"How do airfoil shape, Mach number, and propulsion choice trade lift, drag, heating, and efficiency?","50ft":"Run wind-tunnel or CFD cases, compare to theory, and recommend a configuration from the measured data."},
+    cases:[
+      {t:"Concorde — supersonic overpressure, noise, and fuel burn",q:"Speed created value for some travelers. Who paid for it, and what would make supersonic travel acceptable today?"},
+      {t:"Columbia Space Shuttle — thermal protection damage (2003)",q:"Foam strikes had happened before without loss. How should a team treat a known anomaly that has not yet caused harm?"},
+      {t:"737 MAX — larger engines on an existing airframe",q:"What aerodynamic consequences follow from re-engining an older design, and how should they be disclosed?"},
+      {t:"Hypothetical: a drone wing stalls early in gusty conditions",q:"Change the airfoil or the flight envelope? Use lift-curve data to recommend an option to the operator.",h:true}
+    ]},
+  controls:{
+    altitude:{"50k":"How much authority should automation have over a vehicle that carries people or packages over communities?","5k":"How do stability margins, sensor fusion, and control authority interact during disturbances and failures?","50ft":"Simulate or fly a controller, measure overshoot and settling, and justify a tuning decision with data."},
+    cases:[
+      {t:"Boeing 737 MAX — MCAS and automation trust (2018–2019)",q:"What should the pilot be told about an automatic function, and when should automation yield?"},
+      {t:"SpaceX Falcon 9 — propulsive booster landing (first success 2015)",q:"What value did reusability create, and what failures were acceptable on the way there?"},
+      {t:"Air France 447 — loss of control after airspeed sensor icing (2009)",q:"When sensors disagree, how should automation and crew share the decision?"},
+      {t:"Apollo 13 — improvised life support and navigation (1970)",q:"Which redundancies made recovery possible, and how would you decide which to keep in a lighter design?"}
+    ]},
+  structures:{
+    altitude:{"50k":"What level of structural risk do passengers and communities accept, and who certifies that it is met?","5k":"How do material choice, inspection interval, and damage-tolerant design trade weight against safety?","50ft":"Load and inspect specimens, measure crack growth or strain, and defend an inspection interval with the data."},
+    cases:[
+      {t:"Aloha Airlines Flight 243 — fatigue and corrosion in lap joints (1988)",q:"How often should an aging aircraft be inspected, and who pays for the downtime?"},
+      {t:"de Havilland Comet — fatigue cracking at a cabin window cutout (1954)",q:"What test would have revealed cyclic pressurization damage before service?"},
+      {t:"Space Shuttle Challenger — O-ring performance in cold (1986)",q:"Engineers had concerns about cold. What evidence threshold should stop a launch?"},
+      {t:"F-111 wing-pivot fitting fracture from a manufacturing flaw (1969)",q:"Why did this failure push the industry toward damage-tolerant design and proof testing?"}
+    ]},
+  general:{
+    altitude:{"50k":"What mission is worth flying, for whom, and at what cost and risk?","5k":"How do aerodynamics, structures, propulsion, and control requirements trade against one another in one vehicle?","50ft":"Build, test, and iterate a subsystem, and verify it against a measured requirement."},
+    cases:[
+      {t:"SpaceX Starship — test-to-learn development",q:"When is it responsible to plan for failures during testing, and what must each failure teach?"},
+      {t:"NASA Ingenuity — powered flight on Mars (2021)",q:"What design trade-offs made flight possible in a thin atmosphere, and what did the team accept as risk?"},
+      {t:"SpaceShipOne — privately funded crewed spaceflight (2004)",q:"How did a prize competition change who could create value in spaceflight?"},
+      {t:"Hypothetical: a student CubeSat team must cut 200 g",q:"Which subsystem gives up mass, and how do you defend the choice to the mission scientist?",h:true}
+    ]}
+};
+
+const DISCIPLINES = {
+  // -------------------------------------------------------------------
+  ME:{name:"Mechanical Engineering",short:"ME",accent:"ink",
+    sub:"Thermal-Fluids · Mechanics · Manufacturing · Design · Controls",
+    perspective:"an experienced mechanical engineering professor",
+    principles:[
+      "Mechanical systems are judged by how they carry load, convert energy, and get made — keep analysis tied to a physical artifact.",
+      "Use ME vocabulary: factor of safety, load path, efficiency, tolerance, stress, heat transfer, controllability."
+    ],
+    evidence:"calculations, measured test data (load, deflection, temperature, flow, tolerance), simulation results checked against hand analysis, and a design recommendation",
+    stakeholder:"a non-technical stakeholder",valueFrame:"cost-per-performance terms",
+    vocab:["stress","strain","load","beam","heat","thermal","fluid","flow","torque","tolerance","efficiency","deflection","fatigue","material","machin","design","vibration","pressure","temperature","force"],
+    altitude:{"50k":"Why the machine or system exists, who uses or maintains it, and what value it creates.","5k":"How subsystems, loads, energy flows, and tolerances interact — and the trade-offs between them.","50ft":"Calculate, build, test, or simulate one component and verify it against a requirement."},
+    themes:{t1:"Model a heat exchanger or beam in code and test where the model stops matching reality.",t2:"Derive and sanity-check an energy balance or equilibrium before trusting a simulation.",t3:"Track how vibration, wear, or fatigue changes a part over its service life.",t4:"Tune a motor or temperature controller and judge stability against responsiveness.",t5:"Compare measured deflection or temperature with prediction and explain the gap.",t6:"Take a product from requirements through prototype to a defended recommendation."},
+    defaultHints:{physical:"e.g., max load 500 N, 6061-T6 aluminum, deflection ≤ L/360",economic:"e.g., $25 per group, shop stock only",manufacturing:"e.g., manual mill and bandsaw only, FDM prototypes",time:"e.g., 2 iterations in a 3-hour lab",other:"e.g., factor of safety ≥ 2.0, ASTM test standard"},
+    fallbackCases:[
+      {t:"Hyatt Regency walkway collapse (1981)",q:"A connection detail was changed during construction. Who should have recalculated it?"},
+      {t:"Challenger O-ring decision (1986)",q:"What evidence threshold should stop a launch when engineers have concerns?"},
+      {t:"Toyota Production System — waste as opportunity",q:"Which waste in your own process costs the most, and how would you prove it?"},
+      {t:"Hypothetical: a client asks for a lighter part at the same price",q:"What do you give up, and how do you show the client the trade-off?",h:true}
+    ],
+    tracks:null // filled from ME_TRACKS + ME_EXTRAS at startup
+  },
+  // -------------------------------------------------------------------
+  AE:{name:"Aerospace Engineering",short:"AE",accent:"ae",
+    sub:"Aerodynamics · Flight Dynamics · Structures · GNC · Autonomy",
+    perspective:"a mechanical and aerospace engineering professor with expertise in aerospace pedagogy",
+    principles:[
+      "This activity is for AEROSPACE ENGINEERING — keep it distinctly aerospace in vocabulary, context, failure cases, and reasoning. Do NOT drift into civil or generic mechanical content.",
+      "Aerospace systems are defined by instability plus control — they continuously fight instability to function.",
+      "The learning arc is: model → simulate → understand motion → control → system thinking.",
+      "Value tensions: emissions, dual-use technology, safety versus innovation, who bears risk.",
+      "Use AE vocabulary: flight envelope, airworthiness, factor of safety, control authority, damage tolerance, load factor.",
+      "Aerospace labs are simulation-heavy — embrace simulation, scaled models, and failure-case analysis."
+    ],
+    evidence:"aerodynamic or structural calculations, wind-tunnel, flight-test, or simulation data, margins against the flight envelope, and a defended configuration or inspection decision",
+    stakeholder:"an operator, regulator, or mission customer",valueFrame:"mission value, mass, and safety-margin terms",
+    vocab:["lift","drag","thrust","airfoil","flight","mach","wing","stability","control","propulsion","orbit","structure","fatigue","crack","flutter","drone","uav","nozzle","load factor","envelope"],
+    altitude:{"50k":"Mission purpose, who the vehicle serves, and what risk society accepts for it.","5k":"How aerodynamics, structures, propulsion, and control interact — interfaces and trade-offs.","50ft":"Simulate, test, or build one subsystem and verify it against a measured requirement."},
+    themes:{t1:"Simulate a trajectory or flow field and find the limits of the model.",t2:"Derive lift, thrust, or orbital relations and sanity-check them before design.",t3:"Explore phugoid, flutter, or crack growth — behavior that only appears over time.",t4:"Tune an autopilot or attitude controller and judge stability margins.",t5:"Compare wind-tunnel or flight data with prediction and explain the discrepancy.",t6:"Size a vehicle end-to-end and defend the configuration at a design review."},
+    defaultHints:{physical:"e.g., Mach < 0.3, load factor n = 3.5, factor of safety ≥ 1.5",economic:"e.g., 2 hours of wind-tunnel time per group, open-source CFD only",manufacturing:"e.g., 3D-printed airfoil models, off-the-shelf drone hardware",time:"e.g., 3 test runs in a 90-minute lab",other:"e.g., FAA Part 107, airworthiness proof-load requirement"},
+    fallbackCases:[
+      {t:"Boeing 737 MAX (2018–2019)",q:"How much authority should automation have, and what must pilots be told?"},
+      {t:"Aloha Airlines Flight 243 (1988)",q:"How often should an aging airframe be inspected, and who pays?"},
+      {t:"Columbia Space Shuttle re-entry (2003)",q:"How should a team treat a recurring anomaly that has not yet caused harm?"},
+      {t:"SpaceX Falcon 9 booster landing",q:"What value did reusability create, and which failures were acceptable on the way?"}
+    ],
+    tracks:null // filled from AE_TRACKS + AE_EXTRAS at startup
+  },
+  // -------------------------------------------------------------------
+  BIO:{name:"Biological Engineering",short:"BIO",accent:"ink",
+    sub:"Bioprocesses · Molecular & Cellular · Biotransport · Biosystems",
+    perspective:"a biological engineering professor who teaches engineering analysis and design of biological systems and processes",
+    principles:[
+      "Biological engineering applies engineering analysis and design to living systems and processes — cells, organisms, bioreactors, food, agriculture, and ecosystems. It is distinct from biomedical engineering: keep the focus on biological processes and products, not patient care or clinical devices.",
+      "Living systems vary, adapt, and grow — treat variability and contamination as design inputs, not noise.",
+      "Scale matters: what works in a flask may fail in a 10,000-liter tank. Connect bench results to production decisions.",
+      "Use biological-engineering vocabulary: yield, titer, growth rate, mass balance, transport, sterility, unit operation, biosafety."
+    ],
+    evidence:"mass and energy balances, growth or kinetic data, assay or instrument measurements with statistical treatment, transport calculations, and a process or design recommendation",
+    stakeholder:"a plant manager, grower, regulator, or community member",valueFrame:"yield, cost, safety, and environmental-impact terms",
+    vocab:["cell","culture","yield","growth","enzyme","protein","dna","gene","bioreactor","fermentation","titer","assay","transport","diffusion","nutrient","microb","biofilm","kinetic","mass balance","sterile","biomass","yeast","bacteria"],
+    altitude:{"50k":"Why the biological product or process matters, who depends on it, and what it costs the environment or community.","5k":"How organism, reactor, transport, and separation choices interact — the trade-offs among yield, cost, and safety.","50ft":"Grow, measure, assay, or model one step and verify it against a specification."},
+    themes:{t1:"Fit a growth or kinetic model to culture data and test its predictive limits.",t2:"Apply a mass balance or transport equation to a living system and check it against data.",t3:"Track how a culture, biofilm, or ecosystem changes over time — lag, growth, decline.",t4:"Control pH, temperature, or dissolved oxygen in a bioreactor and judge the trade-offs.",t5:"Design an assay with replicates and controls, and quantify measurement uncertainty.",t6:"Take a bioprocess from bench result to a scale-up recommendation."},
+    defaultHints:{physical:"e.g., 37 °C, pH 6.8–7.2, BSL-1 organisms only, 1 L working volume",economic:"e.g., $40 per group in media and reagents, shared plate reader",manufacturing:"e.g., shake flasks and benchtop bioreactor only, no autoclave after 3 pm",time:"e.g., 48-hour culture window, 2 sampling points per lab session",other:"e.g., BSL-1 biosafety rules, waste must be inactivated before disposal"},
+    fallbackCases:[
+      {t:"Wartime penicillin scale-up by deep-tank fermentation (1940s)",q:"What had to change between a lab flask and a production tank, and how would you prove the process was ready?"},
+      {t:"Gulf of Mexico hypoxic zone and nutrient runoff",q:"Which upstream intervention would you fund first, and what measurement would show it worked?"},
+      {t:"Hypothetical: a starter culture loses activity after a supplier change",q:"Is it the organism, the media, or the process? Design the experiment that decides.",h:true}
+    ],
+    tracks:{
+      bioprocess:{name:"Bioprocess & Biomanufacturing",icon:"— BIO TRACK A",badge:"Fermentation · Unit Ops · Scale-up",
+        desc:"Unit operations, fermentation and cell culture, bioreactor design, separations, process control, and scale-up.",
+        courses:{"50k":["Introduction to biological engineering","Bioprocess design or senior design"],"5k":["Unit operations and process control","Bioreaction and fermentation engineering","Bioseparations"],"50ft":["Bioprocess laboratory","Biological instrumentation and measurement"]},
+        altitude:{"50k":"Who needs this bio-product, at what price, and what would make the process worth building?","5k":"How do growth rate, oxygen transfer, and downstream separation limit yield and cost as the process scales?","50ft":"Run a fermentation, measure biomass and product, and recommend operating conditions from the data."},
+        subTopics:[
+          {id:"bp_kinetics",name:"Microbial Growth & Reaction Kinetics",desc:"Monod kinetics, yield coefficients, substrate limitation, batch vs. fed-batch behavior."},
+          {id:"bp_reactor",name:"Bioreactor Design & Oxygen Transfer",desc:"kLa, mixing, aeration, heat removal, sterility, and reactor configuration."},
+          {id:"bp_scaleup",name:"Scale-up & Process Economics",desc:"Constant power or kLa scale-up, batch scheduling, cost of goods, yield vs. throughput."},
+          {id:"bp_separations",name:"Downstream Separations",desc:"Centrifugation, filtration, chromatography, recovery vs. purity trade-offs."},
+          {id:"bp_control",name:"Process Monitoring & Control",desc:"pH, DO, and temperature loops, sensors, deviations, and batch records."}
+        ],
+        cases:[
+          {t:"Wartime penicillin scale-up by deep-tank fermentation (1940s)",q:"What had to change between surface culture and deep tanks, and how would you show the process was ready to scale?"},
+          {t:"Recombinant human insulin produced in microbes (FDA approval 1982)",q:"What made a microbial process more valuable than extracting insulin from animal tissue, and what new risks did it bring?"},
+          {t:"Heparin contamination crisis (2008)",q:"A routine assay did not flag the contaminant. What test and supplier controls would you require?"},
+          {t:"Hypothetical: a 200 L batch reaches only 60% of flask titer",q:"Oxygen transfer, mixing, or heat? Use kLa estimates to recommend a fix to the plant manager.",h:true}
+        ],
+        constraintHints:{physical:"e.g., working volume 2 L, kLa ≤ 80 h⁻¹, 30–37 °C",economic:"e.g., $50 per group media budget, one shared bioreactor",manufacturing:"e.g., shake flasks plus one stirred-tank run, no continuous mode",time:"e.g., 24-hour fermentation window, 4 samples",other:"e.g., BSL-1 organisms, sterile technique checklist signed off"}},
+      molecular:{name:"Molecular & Cellular Bioengineering",icon:"— BIO TRACK B",badge:"Genetics · Synthetic Biology · Signaling",
+        desc:"Cell and molecular biology, genetics and transgenics, synthetic biology, cell signaling, and genetic circuit design.",
+        courses:{"50k":["Fundamentals of biological engineering","Synthetic biology"],"5k":["Cell and molecular biology","Genetics and transgenics","Cell physiology and signaling","Biochemistry"],"50ft":["Biological engineering laboratory fundamentals","Molecular cloning laboratory"]},
+        altitude:{"50k":"What should engineered organisms be allowed to do, who benefits, and who decides what risk is acceptable?","5k":"How do promoter strength, metabolic burden, and genetic stability trade expression against growth?","50ft":"Build and measure a genetic construct, quantify expression, and decide whether it meets its specification."},
+        subTopics:[
+          {id:"mc_circuits",name:"Genetic Circuit Design",desc:"Promoters, ribosome binding sites, logic gates, characterization of parts."},
+          {id:"mc_transgenics",name:"Genetics & Transgenics",desc:"Gene transfer, selection markers, genetic stability, containment."},
+          {id:"mc_expression",name:"Protein Expression & Metabolic Burden",desc:"Expression yield vs. host growth, codon usage, inclusion bodies."},
+          {id:"mc_signaling",name:"Cell Signaling & Response",desc:"Receptor-ligand binding, dose-response, signal amplification."},
+          {id:"mc_biosafety",name:"Biosafety & Responsible Design",desc:"Kill switches, containment levels, dual-use and public-trust questions."}
+        ],
+        cases:[
+          {t:"Recombinant human insulin (FDA approval 1982)",q:"Which engineering choices made a genetically modified microbe trustworthy enough for a medicine?"},
+          {t:"Field-evolved pest resistance to Bt cotton (pink bollworm, India)",q:"How should engineered traits be deployed so that biology does not erase their value?"},
+          {t:"Hypothetical: a biosensor strain loses its signal after 30 generations",q:"Trade expression level against genetic stability — which design would you ship?",h:true}
+        ],
+        constraintHints:{physical:"e.g., E. coli K-12 chassis, BSL-1 parts only, plate reader detection",economic:"e.g., $30 per group in reagents, 2 sequencing reactions",manufacturing:"e.g., Golden Gate assembly only, no synthesis orders",time:"e.g., 2-week build–test cycle",other:"e.g., institutional biosafety committee rules, no antibiotic-resistance release"}},
+      transport:{name:"Biotransport & Biothermodynamics",icon:"— BIO TRACK C",badge:"Heat · Mass · Fluids · Thermo",
+        desc:"Heat and mass transfer, fluid flow, and thermodynamics applied to cells, tissues, food, and biological processes.",
+        courses:{"50k":["Introduction to biological engineering"],"5k":["Biotransport phenomena","Thermodynamics of biomolecular systems","Bio-fluid mechanics"],"50ft":["Transport laboratory","Computational modeling of biological systems"]},
+        altitude:{"50k":"Who relies on heat or mass transfer working correctly — a food consumer, a farmer, a patient population?","5k":"How do diffusion distance, flow, and temperature limit delivery or preservation, and what can be traded?","50ft":"Measure a cooling, drying, or diffusion process and use the data to set an operating limit."},
+        subTopics:[
+          {id:"tr_diffusion",name:"Diffusion & Mass Transfer",desc:"Fick's law, diffusion-reaction, oxygen and nutrient delivery limits."},
+          {id:"tr_heat",name:"Heat Transfer in Biological Materials",desc:"Pasteurization, freezing, thawing, cold-chain heat loss."},
+          {id:"tr_fluids",name:"Bio-Fluid Mechanics",desc:"Non-Newtonian flow, shear on cells, pumping biological fluids."},
+          {id:"tr_thermo",name:"Thermodynamics of Biomolecular Systems",desc:"Binding, folding, free energy, stability vs. temperature."}
+        ],
+        cases:[
+          {t:"Hypothetical: a vaccine cold box must survive a 6-hour rural trip",q:"More insulation or a phase-change pack? Use heat-gain calculations to recommend a design to a clinic network.",h:true},
+          {t:"Hypothetical: a dairy co-op wants to shorten pasteurization time",q:"What temperature–time combination keeps safety margin while saving energy? Defend it to the food-safety officer.",h:true}
+        ],
+        constraintHints:{physical:"e.g., product must stay 2–8 °C, 1 cm tissue slab, Re < 2000",economic:"e.g., $20 insulation budget per group",manufacturing:"e.g., foam, foil, and commercial cold packs only",time:"e.g., 90-minute cooling test, readings every 5 minutes",other:"e.g., food-safety temperature–time rules"}},
+      instrumentation:{name:"Bioinstrumentation, Biostatistics & Modeling",icon:"— BIO TRACK D",badge:"Assays · Sensors · Statistics",
+        desc:"Biological measurement, biosensors, experimental design, biostatistics, and computational models of living systems.",
+        courses:{"50k":["Fundamentals of biological engineering"],"5k":["Biological instrumentation and measurement","Biostatistics for bioengineers","Modeling and computation in bioengineering"],"50ft":["Instrumentation laboratory","Engineering programming"]},
+        altitude:{"50k":"Who acts on this measurement, and what does a false positive or false negative cost them?","5k":"How do sensor choice, replicates, and controls trade cost against confidence?","50ft":"Calibrate an assay, quantify uncertainty, and decide whether the result supports a claim."},
+        subTopics:[
+          {id:"in_calibration",name:"Calibration & Detection Limits",desc:"Standard curves, limit of detection, linear range, drift."},
+          {id:"in_doe",name:"Experimental Design & Replication",desc:"Controls, replicates, randomization, power analysis."},
+          {id:"in_stats",name:"Biostatistics for Decisions",desc:"Confidence intervals, hypothesis tests, variability in living systems."},
+          {id:"in_biosensors",name:"Biosensors",desc:"Enzymatic, optical, and electrochemical sensing of biological targets."},
+          {id:"in_models",name:"Computational Models of Biological Systems",desc:"ODE models, parameter fitting, sensitivity analysis."}
+        ],
+        cases:[
+          {t:"Heparin contamination crisis (2008)",q:"Why did standard quality tests miss the contaminant, and which measurement would you add to release a batch?"},
+          {t:"Hypothetical: a water-quality kit gives different readings in field and lab",q:"Recalibrate, redesign, or restrict use? Defend your choice with uncertainty data.",h:true}
+        ],
+        constraintHints:{physical:"e.g., plate reader at 600 nm, detection limit target 1 µM",economic:"e.g., 96 wells per group, shared spectrophotometer",manufacturing:"e.g., commercial kits plus one custom standard",time:"e.g., 3 replicate runs in one session",other:"e.g., report uncertainty and controls with every claim"}},
+      ecosystems:{name:"Ecological & Agricultural Biosystems",icon:"— BIO TRACK E",badge:"Bioenvironmental · Food · Ag",
+        desc:"Bioenvironmental engineering, nutrient cycling, wastewater and waste treatment, food and agricultural systems.",
+        courses:{"50k":["Introduction to biological engineering","Sustainable engineering"],"5k":["Bioenvironmental engineering","Ecological and agricultural systems","Food and biological process engineering"],"50ft":["Water and soil laboratory","Biostatistics"]},
+        altitude:{"50k":"Whose water, food, or land is affected, and how should benefits and burdens be shared?","5k":"How do nutrient loads, microbial processes, and land use interact across a watershed or treatment system?","50ft":"Measure nutrients or treatment performance and use the data to recommend an intervention."},
+        subTopics:[
+          {id:"ec_nutrients",name:"Nutrient Cycling & Runoff",desc:"Nitrogen and phosphorus loads, buffer strips, watershed balances."},
+          {id:"ec_wastewater",name:"Biological Waste & Wastewater Treatment",desc:"Activated sludge, anaerobic digestion, biogas, sludge handling."},
+          {id:"ec_food",name:"Food & Agricultural Process Engineering",desc:"Drying, storage, spoilage, food-safety processes."},
+          {id:"ec_resistance",name:"Engineered Traits in the Field",desc:"Trait durability, resistance management, refuges."}
+        ],
+        cases:[
+          {t:"Gulf of Mexico hypoxic zone and Mississippi River nutrient loads",q:"Which upstream practice would you fund first, and what measurement would prove it reduced the load?"},
+          {t:"Boston Harbor cleanup and the Deer Island treatment plant",q:"Treatment created a cleaner harbor. How do you show ratepayers the value of what they paid for?"},
+          {t:"Field-evolved resistance to Bt cotton (pink bollworm, India)",q:"What deployment rules would have protected the trait's value for farmers?"}
+        ],
+        constraintHints:{physical:"e.g., 5 L soil columns, rainfall 25 mm/h simulated",economic:"e.g., $35 in test kits per group",manufacturing:"e.g., bench-scale columns and digesters only",time:"e.g., 2-week digester run, weekly sampling",other:"e.g., EPA nutrient criteria, lab waste disposal rules"}}
+    }
+  },
+  // -------------------------------------------------------------------
+  BME:{name:"Biomedical Engineering",short:"BME",accent:"ink",
+    sub:"Devices · Instrumentation · Biomechanics · Biomaterials · Imaging",
+    perspective:"a biomedical engineering professor who teaches medical device design, measurement, and human physiology",
+    principles:[
+      "Biomedical engineering serves human health. Every technical choice should trace to a patient, clinician, or caregiver need, and to safety.",
+      "Measurement validity matters: a device can be precise and still wrong for some patients. Ask who the measurement was validated on.",
+      "Regulation and risk are design inputs — classify risk, plan verification and validation, and design for use errors.",
+      "Use BME vocabulary: sensitivity, specificity, biocompatibility, user need, design input, verification, validation, use error, clinical workflow."
+    ],
+    evidence:"physiological or device measurements, signal-quality and accuracy analysis, biomechanical or material test data, risk analysis, and a recommendation tied to patient or clinician needs",
+    stakeholder:"a clinician, patient, or caregiver",valueFrame:"patient outcome, safety, and clinical-workflow terms",
+    vocab:["patient","clinic","device","sensor","signal","ecg","emg","physiolog","implant","tissue","biomaterial","biomechan","gait","prosthe","imaging","oxygen","glucose","pressure","pulse","accuracy","sensitivity","specificity","biocompat"],
+    altitude:{"50k":"Which patients and clinicians the device serves, what unmet need it addresses, and what harm it could do.","5k":"How sensing, signal processing, materials, and user interaction interact — trade-offs among accuracy, safety, cost, and usability.","50ft":"Measure, test, or prototype one function and verify it against a design input."},
+    themes:{t1:"Model a physiological system (glucose, cardiovascular) and test where the model fails real patients.",t2:"Apply mechanics, circuits, or transport to the body and sanity-check against physiology.",t3:"Track implant wear, sensor drift, or disease progression over time.",t4:"Close a loop — insulin delivery, ventilation, or stimulation — and judge safety limits.",t5:"Validate a device measurement against a reference across a diverse user group.",t6:"Take a device from user needs to a verified prototype and a risk-based recommendation."},
+    defaultHints:{physical:"e.g., skin-contact sensor, battery ≤ 3.7 V, accuracy ±2% against reference",economic:"e.g., $40 per group, target device cost under $25",manufacturing:"e.g., 3D-printed enclosure, off-the-shelf sensors, Arduino",time:"e.g., 2 test sessions, 5 volunteer trials each",other:"e.g., no human-subject testing beyond self-testing without IRB approval, IEC 60601 safety concepts"},
+    fallbackCases:[
+      {t:"Pulse oximeter accuracy across skin pigmentation (FDA communication 2021)",q:"Who was missing from the validation data, and what testing would you require before release?"},
+      {t:"Embrace low-cost infant warmer",q:"What did designing for clinics without reliable power change about the requirements?"},
+      {t:"Hypothetical: a wearable alarm wakes nurses for non-events",q:"Where should the alarm threshold sit? Defend it against missed events and alarm fatigue.",h:true}
+    ],
+    tracks:{
+      devices:{name:"Bioinstrumentation & Medical Devices",icon:"— BME TRACK A",badge:"Sensors · Electronics · Devices",
+        desc:"Biomedical electronics and instrumentation, sensors, medical device design, verification, and safety.",
+        courses:{"50k":["Introduction to biomedical engineering","Medical devices and systems"],"5k":["Biomedical electronics and instrumentation","Electrical circuit analysis","Biomedical measurements and analysis"],"50ft":["Instrumentation laboratory","Biomedical engineering senior design"]},
+        altitude:{"50k":"Which patients need this device, in what setting, and what would make a clinician trust it?","5k":"How do sensor choice, amplification, and filtering trade accuracy against cost, power, and usability?","50ft":"Build and calibrate a sensing circuit, measure accuracy against a reference, and decide whether it meets the design input."},
+        subTopics:[
+          {id:"dv_sensors",name:"Physiological Sensors & Transducers",desc:"ECG, EMG, temperature, pressure, and optical sensors; electrode-skin interface."},
+          {id:"dv_amp",name:"Bioamplifiers & Signal Conditioning",desc:"Instrumentation amplifiers, filtering, noise, isolation, sampling."},
+          {id:"dv_design",name:"Medical Device Design Controls",desc:"User needs, design inputs/outputs, verification vs. validation."},
+          {id:"dv_safety",name:"Device Risk & Electrical Safety",desc:"Hazard analysis, leakage current, failure modes, use errors."},
+          {id:"dv_validation",name:"Measurement Validity Across Users",desc:"Accuracy, bias, and performance across diverse patient populations."}
+        ],
+        cases:[
+          {t:"Pulse oximeter accuracy across skin pigmentation (FDA communication 2021)",q:"Who was missing from the validation data, and what testing would you require before release?"},
+          {t:"Sprint Fidelis defibrillator lead recall (2007)",q:"A thinner lead was easier to implant but fractured more often. How do you weigh implant convenience against long-term reliability?"},
+          {t:"First FDA-approved hybrid closed-loop insulin system (2016)",q:"How much should the device decide on its own, and what must the patient still do?"},
+          {t:"Hypothetical: a low-cost ECG patch picks up motion noise during walking",q:"Better filtering or a different electrode? Use measured signal quality to recommend one to the cardiology clinic.",h:true}
+        ],
+        constraintHints:{physical:"e.g., 3.3 V supply, CMRR ≥ 80 dB, accuracy ±2% vs. reference",economic:"e.g., $40 per group, target BOM under $25",manufacturing:"e.g., breadboard then perfboard, 3D-printed enclosure",time:"e.g., 2 lab sessions, 3 test conditions",other:"e.g., battery-powered only for any body contact; self-testing only without IRB approval"}},
+      signals:{name:"Biomedical Signals, Imaging & Data",icon:"— BME TRACK B",badge:"Signals · Imaging · AI",
+        desc:"Biomedical signals and systems, medical imaging and optics, informatics, and AI/analytics in healthcare.",
+        courses:{"50k":["Medical informatics and telemedicine","AI and analytics in healthcare"],"5k":["Signals and systems for biomedical engineering","Medical imaging and optics","Biomedical signals and controls"],"50ft":["Biomedical signal processing laboratory","Biostatistics"]},
+        altitude:{"50k":"Who acts on this signal or image, and what does a missed or false finding cost them?","5k":"How do sampling, filtering, and detection thresholds trade sensitivity against specificity?","50ft":"Process real physiological data, compute detection performance, and set a threshold you can defend."},
+        subTopics:[
+          {id:"sg_filter",name:"Physiological Signal Processing",desc:"Sampling, filtering, artifact removal, feature extraction."},
+          {id:"sg_detect",name:"Detection, Thresholds & ROC",desc:"Sensitivity, specificity, ROC curves, alarm fatigue."},
+          {id:"sg_imaging",name:"Medical Imaging & Optics",desc:"Resolution, contrast, dose, image quality trade-offs."},
+          {id:"sg_ai",name:"Data, Bias & AI in Healthcare",desc:"Training data, validation populations, explainability."}
+        ],
+        cases:[
+          {t:"Pulse oximeter accuracy across skin pigmentation (FDA communication 2021)",q:"How should a detection threshold change when error is not the same for every patient group?"},
+          {t:"Hypothetical: an arrhythmia alarm sounds 40 times per shift",q:"Set the threshold. Use ROC data to justify your choice to nursing staff against missed events.",h:true}
+        ],
+        constraintHints:{physical:"e.g., 250 Hz sampling, 10-bit ADC, recorded datasets only",economic:"e.g., free software (Python, open datasets)",manufacturing:"e.g., processing only — no new hardware",time:"e.g., one 2-hour lab",other:"e.g., de-identified public data only"}},
+      biomechanics:{name:"Biomechanics & Rehabilitation Engineering",icon:"— BME TRACK C",badge:"Tissue Mechanics · Prosthetics · Gait",
+        desc:"Mechanics of tissues and joints, gait, orthopedic and prosthetic design, assistive and rehabilitation technology.",
+        courses:{"50k":["Design of prosthetics and implants","Medical robotics and assistive technologies"],"5k":["Biomechanics","Engineering mechanics","Anatomy and physiology"],"50ft":["Biomechanics laboratory","Senior design"]},
+        altitude:{"50k":"Whose mobility or independence is at stake, and what does a good outcome look like to them?","5k":"How do joint loads, materials, and fit trade durability against comfort and cost?","50ft":"Measure forces or motion, compare with a model, and recommend a design change for the user."},
+        subTopics:[
+          {id:"bm_gait",name:"Gait & Motion Analysis",desc:"Kinematics, ground reaction forces, motion capture with phones or cameras."},
+          {id:"bm_tissue",name:"Tissue & Joint Mechanics",desc:"Bone, cartilage, ligament properties; joint loading."},
+          {id:"bm_prosthetics",name:"Prosthetic & Orthotic Design",desc:"Socket fit, load transfer, user comfort, adjustability."},
+          {id:"bm_assistive",name:"Assistive & Rehabilitation Technology",desc:"Mobility aids, adaptive devices, user-centered design."}
+        ],
+        cases:[
+          {t:"DePuy ASR metal-on-metal hip recall (2010)",q:"What wear evidence and follow-up data should be required before an implant design is widely used?"},
+          {t:"Hypothetical: a clinic asks for a low-cost adjustable crutch tip",q:"Grip, durability, or weight? Use load and slip testing to recommend a design to the physical therapist.",h:true}
+        ],
+        constraintHints:{physical:"e.g., body-weight load 800 N, phone-based motion capture",economic:"e.g., $30 per group",manufacturing:"e.g., 3D-printed parts, commercial straps and foams",time:"e.g., 2 test sessions",other:"e.g., self-testing only, no clinical use"}},
+      biomaterials:{name:"Biomaterials & Tissue Engineering",icon:"— BME TRACK D",badge:"Biocompatibility · Implants · Scaffolds",
+        desc:"Material selection for the body, biocompatibility, degradation, drug delivery, and tissue engineering.",
+        courses:{"50k":["Engineering in biomedicine"],"5k":["Biomaterials and tissue engineering","Basics of organic and biochemistry","Cell and molecular biology"],"50ft":["Biomaterials laboratory"]},
+        altitude:{"50k":"What should a patient expect from a material that stays in or on the body for years?","5k":"How do strength, degradation, and tissue response trade against one another and against manufacturability?","50ft":"Test a material's mechanical or degradation behavior and decide whether it meets the requirement."},
+        subTopics:[
+          {id:"bmt_select",name:"Material Selection for Implants",desc:"Metals, polymers, ceramics; modulus mismatch and stress shielding."},
+          {id:"bmt_degrade",name:"Degradation & Wear",desc:"Hydrolysis, corrosion, wear particles, long-term performance."},
+          {id:"bmt_biocompat",name:"Biocompatibility & Testing",desc:"Host response, sterilization, testing requirements."},
+          {id:"bmt_scaffold",name:"Scaffolds & Drug Delivery",desc:"Porosity, release kinetics, degradation-matched design."}
+        ],
+        cases:[
+          {t:"Philips CPAP sound-abatement foam recall (2021)",q:"A foam degraded in service. What aging and degradation testing should have been required?"},
+          {t:"DePuy ASR metal-on-metal hip recall (2010)",q:"How should wear-debris evidence change a material choice?"},
+          {t:"Hypothetical: a dissolving suture loses strength too early in a humid clinic",q:"Change the polymer or the packaging? Use degradation data to defend your choice to the surgeon.",h:true}
+        ],
+        constraintHints:{physical:"e.g., immersion in saline at 37 °C, tensile test to failure",economic:"e.g., $35 per group",manufacturing:"e.g., commercial polymers, casting and printing only",time:"e.g., 1-week soak, 3 time points",other:"e.g., no implantation or human use"}},
+      clinical:{name:"Clinical Engineering & Global Health",icon:"— BME TRACK E",badge:"Clinical Practice · Access · Safety",
+        desc:"Clinical engineering practice, device management, usability, telemedicine, and low-resource design.",
+        courses:{"50k":["Clinical engineering practice","Medical informatics and telemedicine"],"5k":["Engineering in biomedicine","Medical devices and systems"],"50ft":["Biomedical engineering senior design"]},
+        altitude:{"50k":"Who lacks access to care, and what would a device need to do to change that?","5k":"How do cost, power, maintenance, and user training trade against performance?","50ft":"Prototype and test one function under realistic constraints and defend it to the user."},
+        subTopics:[
+          {id:"cl_usability",name:"Usability & Use Error",desc:"Human factors, task analysis, error-proofing."},
+          {id:"cl_lowres",name:"Design for Low-Resource Settings",desc:"Power, maintenance, supply chains, cost targets."},
+          {id:"cl_mgmt",name:"Device Management & Maintenance",desc:"Preventive maintenance, failure reporting, alarm management."},
+          {id:"cl_tele",name:"Telemedicine & Remote Monitoring",desc:"Connectivity, data integrity, privacy, remote workflows."}
+        ],
+        cases:[
+          {t:"Embrace low-cost infant warmer",q:"What did designing for clinics without reliable power change about the requirements?"},
+          {t:"Therac-25 radiation therapy accidents (1985–87)",q:"How should a device communicate errors so operators do not override safety?"},
+          {t:"Hypothetical: a remote-monitoring kit is returned unused by elderly patients",q:"Simplify the device or add support? Use usability test data to recommend a change.",h:true}
+        ],
+        constraintHints:{physical:"e.g., no mains power, operates 8 hours on battery",economic:"e.g., target cost under $25",manufacturing:"e.g., locally repairable parts only",time:"e.g., 2 usability sessions",other:"e.g., usable by a minimally trained operator"}},
+      physiology:{name:"Physiological Systems Modeling",icon:"— BME TRACK F",badge:"Physiology · Transport · Models",
+        desc:"Quantitative physiology, biotransport, pharmacokinetics, and models of physiological control.",
+        courses:{"50k":["Physiology of human health and disease"],"5k":["Anatomy and physiology","Biomedical transport phenomena","Systems physiology"],"50ft":["Physiology laboratory","Engineering programming"]},
+        altitude:{"50k":"Which patients would a better model help, and what decisions would it change?","5k":"How do compartments, feedback, and transport rates interact in the body?","50ft":"Fit a model to data, test its predictions, and state when it should not be trusted."},
+        subTopics:[
+          {id:"ph_pk",name:"Pharmacokinetics & Dosing Models",desc:"Compartment models, clearance, dosing schedules."},
+          {id:"ph_cv",name:"Cardiovascular Mechanics",desc:"Pressure-flow relations, compliance, Windkessel models."},
+          {id:"ph_glucose",name:"Glucose-Insulin Regulation",desc:"Feedback, delays, closed-loop control."},
+          {id:"ph_resp",name:"Respiratory Transport",desc:"Ventilation, gas exchange, diffusion limits."}
+        ],
+        cases:[
+          {t:"First FDA-approved hybrid closed-loop insulin system (2016)",q:"How good must a glucose model be before it is allowed to dose insulin automatically?"},
+          {t:"Hypothetical: a dosing model works for adults but not for children",q:"Recalibrate or restrict use? Use model error data to recommend a policy.",h:true}
+        ],
+        constraintHints:{physical:"e.g., published physiological parameters only",economic:"e.g., free software only",manufacturing:"e.g., modeling only",time:"e.g., one 2-hour session",other:"e.g., no clinical recommendations to real patients"}}
+    }
+  },
+  // -------------------------------------------------------------------
+  CE:{name:"Civil Engineering",short:"CE",accent:"ink",
+    sub:"Structures · Geotechnical · Water · Environmental · Transportation",
+    perspective:"a civil engineering professor who teaches infrastructure design for the public",
+    principles:[
+      "Civil infrastructure serves the public for decades. Name the users, neighbors, and future generations who live with each decision.",
+      "Codes set minimums; engineering judgment decides what is enough. Ask what happens beyond the design event.",
+      "Life-cycle cost, maintenance, equity, and resilience matter as much as first cost.",
+      "Use civil vocabulary: design storm, peak discharge, load combination, factor of safety, settlement, level of service, life-cycle cost, resilience."
+    ],
+    evidence:"design calculations (loads, peak discharge, settlement, capacity), field or lab test data, alternatives compared on cost, performance, and impact, and a defended recommendation to a public client",
+    stakeholder:"a municipal decision-maker or affected residents",valueFrame:"life-cycle cost, public safety, and community-impact terms",
+    vocab:["runoff","stormwater","discharge","drainage","flood","beam","column","truss","load","bridge","soil","settlement","foundation","slope","concrete","steel","traffic","pavement","intersection","water","wastewater","treatment","pipe","hydraul","survey","geomatic"],
+    altitude:{"50k":"What the infrastructure is for, whose lives it shapes, and what the community values.","5k":"How structural, geotechnical, hydraulic, and traffic subsystems interact — interfaces and trade-offs.","50ft":"Calculate, test, or survey one element and use the result to defend a design choice."},
+    themes:{t1:"Model a watershed, traffic corridor, or frame in software and test where it breaks.",t2:"Apply equilibrium, continuity, or Darcy's law and sanity-check the result before design.",t3:"Track settlement, deterioration, or traffic growth over a facility's life.",t4:"Use signals, valves, or detention outlets to regulate flow and judge the trade-offs.",t5:"Compare field or lab measurements (concrete strength, infiltration, counts) with design assumptions.",t6:"Develop alternatives for a public project and defend one at a mock public meeting."},
+    defaultHints:{physical:"e.g., 25-year design storm, live load 4.8 kPa, allowable settlement 25 mm",economic:"e.g., $2M capital budget in the scenario; lab budget $20 per group",manufacturing:"e.g., standard steel shapes, ready-mix concrete, existing right-of-way",time:"e.g., 3-week design cycle, one site visit",other:"e.g., applicable building, highway, or stormwater code; public-comment requirement"},
+    fallbackCases:[
+      {t:"I-35W bridge collapse — undersized gusset plates (2007)",q:"How should load added over decades be checked against original design capacity?"},
+      {t:"Flint water crisis (2014–2015)",q:"A source-water change skipped corrosion control. Who should have the authority to stop it?"},
+      {t:"Hypothetical: a town must choose between two drainage alternatives",q:"Whose flooding defines success? Compute peak discharge and defend one option at a public meeting.",h:true}
+    ],
+    tracks:{
+      structural:{name:"Structural Engineering",icon:"— CE TRACK A",badge:"Analysis · Steel · Concrete",
+        desc:"Statics and mechanics of materials, structural analysis, steel and reinforced concrete design, and load paths.",
+        courses:{"50k":["Introduction to civil engineering","Civil engineering capstone design"],"5k":["Statics and mechanics of materials","Structural analysis","Structural steel design","Reinforced concrete design"],"50ft":["Civil engineering materials laboratory","Structural design projects"]},
+        altitude:{"50k":"Who uses this structure, what failure would they tolerate, and what level of redundancy does the public expect?","5k":"How do load path, connection design, and member sizing interact — and where does one change ripple through?","50ft":"Analyze or load-test a member or truss, compare with prediction, and defend a section choice."},
+        subTopics:[
+          {id:"st_loads",name:"Loads & Load Combinations",desc:"Dead, live, snow, wind, seismic; load factors and combinations."},
+          {id:"st_analysis",name:"Structural Analysis",desc:"Trusses, frames, indeterminate structures, influence lines."},
+          {id:"st_steel",name:"Steel Design & Connections",desc:"Members, connections, gusset plates, stability."},
+          {id:"st_concrete",name:"Reinforced Concrete Design",desc:"Flexure, shear, serviceability, cracking."},
+          {id:"st_redundancy",name:"Redundancy & Inspection",desc:"Fracture-critical members, load rating, inspection data."}
+        ],
+        cases:[
+          {t:"I-35W bridge collapse — undersized gusset plates (2007)",q:"Added deck weight met an original design error. How should owners check cumulative changes against capacity?"},
+          {t:"Hyatt Regency walkway collapse (1981)",q:"A connection change doubled the load on one detail. Who should have recalculated it?"},
+          {t:"Hypothetical: a pedestrian bridge must add a bike lane",q:"Strengthen, replace, or restrict? Use load-rating calculations to recommend an option to the city.",h:true}
+        ],
+        constraintHints:{physical:"e.g., span 30 m, live load 4.8 kPa, deflection ≤ L/360",economic:"e.g., construction budget $1.5M in the scenario",manufacturing:"e.g., standard W-shapes, no field welding",time:"e.g., 2-week design sprint",other:"e.g., applicable building or bridge design code"}},
+      geotech:{name:"Geotechnical Engineering",icon:"— CE TRACK B",badge:"Soils · Foundations · Slopes",
+        desc:"Soil mechanics, foundations, settlement, slope stability, and geology for civil engineers.",
+        courses:{"50k":["Geology for civil engineers"],"5k":["Soil mechanics","Foundation engineering","Geotechnical engineering"],"50ft":["Geotechnical laboratory"]},
+        altitude:{"50k":"Who lives on or near this ground, and what settlement or slope risk would they accept?","5k":"How do soil properties, foundation type, and groundwater interact to control settlement and stability?","50ft":"Test soil samples, compute bearing capacity or settlement, and recommend a foundation."},
+        subTopics:[
+          {id:"gt_classify",name:"Soil Classification & Properties",desc:"Grain size, Atterberg limits, compaction, permeability."},
+          {id:"gt_settle",name:"Consolidation & Settlement",desc:"One-dimensional consolidation, differential settlement."},
+          {id:"gt_found",name:"Shallow & Deep Foundations",desc:"Bearing capacity, piles, load transfer to rock."},
+          {id:"gt_slopes",name:"Slope Stability & Retaining Structures",desc:"Factor of safety, earth pressure, drainage."}
+        ],
+        cases:[
+          {t:"Millennium Tower settlement and tilt (San Francisco)",q:"Piles stopped short of bedrock. How should foundation choice weigh cost against long-term settlement risk?"},
+          {t:"New Orleans floodwall failures during Hurricane Katrina (2005)",q:"Soil beneath floodwalls failed before overtopping. What design assumption should have been tested?"},
+          {t:"Hypothetical: a school addition sits on soft clay",q:"Preload, piles, or a lighter structure? Use settlement calculations to recommend one to the school board.",h:true}
+        ],
+        constraintHints:{physical:"e.g., allowable settlement 25 mm, clay layer 6 m thick",economic:"e.g., foundation budget $400k in the scenario",manufacturing:"e.g., available pile lengths and rig access",time:"e.g., one lab session for consolidation data",other:"e.g., applicable geotechnical design code"}},
+      water:{name:"Water Resources & Hydraulics",icon:"— CE TRACK C",badge:"Hydrology · Stormwater · Hydraulics",
+        desc:"Fluid mechanics, hydrology, hydraulic engineering, stormwater management, and flood risk.",
+        courses:{"50k":["Introduction to civil engineering","Civil engineering capstone design"],"5k":["Fluid mechanics","Hydraulic engineering","Water resources and hydrology"],"50ft":["Hydraulics laboratory","GIS applications in civil engineering"]},
+        altitude:{"50k":"Whose flooding concerns define success — upstream homeowners, downstream businesses, or the river itself?","5k":"How does upstream storage or infiltration change downstream peak flow and timing, and what does each option cost?","50ft":"Calculate peak discharge for the design storm and use the result to defend one drainage alternative."},
+        subTopics:[
+          {id:"wr_runoff",name:"Rainfall-Runoff & Peak Discharge",desc:"Rational method, curve numbers, hydrographs, design storms."},
+          {id:"wr_storm",name:"Stormwater Management",desc:"Detention, infiltration, green infrastructure, outlet design."},
+          {id:"wr_pipes",name:"Pipe & Open-Channel Hydraulics",desc:"Manning's equation, culverts, energy and hydraulic grade lines."},
+          {id:"wr_flood",name:"Flood Risk & Resilience",desc:"Return periods, exceedance probability, levees, climate trends."}
+        ],
+        cases:[
+          {t:"New Orleans levee and floodwall failures during Hurricane Katrina (2005)",q:"What should a flood-protection system be designed to do beyond its design event?"},
+          {t:"Hypothetical: two drainage alternatives for a flood-prone neighborhood",q:"Upstream detention or a larger downstream culvert? Compute peak discharge and defend one choice to residents.",h:true},
+          {t:"Hypothetical: a city wants green roofs instead of a new storm pipe",q:"Do the green roofs reduce peak flow enough? Show the calculation to the public works director.",h:true}
+        ],
+        constraintHints:{physical:"e.g., 25-year, 24-hour design storm; 40 ha watershed; curve number 75",economic:"e.g., $2M capital budget in the scenario",manufacturing:"e.g., standard pipe sizes, existing easements",time:"e.g., 2-week analysis",other:"e.g., state stormwater standards, no increase in downstream peak flow"}},
+      environmental:{name:"Environmental Engineering",icon:"— CE TRACK D",badge:"Water Quality · Treatment · Health",
+        desc:"Environmental engineering, water and wastewater treatment, unit operations, and public health.",
+        courses:{"50k":["Green engineering"],"5k":["Environmental engineering","Water and wastewater treatment","Environmental unit operations"],"50ft":["Wastewater laboratory","Water quality testing"]},
+        altitude:{"50k":"Whose health depends on this water, and who decides what level of risk is acceptable?","5k":"How do source water, treatment steps, and distribution chemistry interact to protect or endanger users?","50ft":"Measure water-quality parameters, evaluate treatment performance, and recommend an operating change."},
+        subTopics:[
+          {id:"en_quality",name:"Water Quality & Public Health",desc:"Turbidity, pathogens, disinfection, drinking-water standards."},
+          {id:"en_treat",name:"Drinking Water Treatment",desc:"Coagulation, filtration, disinfection, corrosion control."},
+          {id:"en_ww",name:"Wastewater Treatment",desc:"Activated sludge, nutrient removal, effluent limits."},
+          {id:"en_dist",name:"Distribution Systems & Corrosion",desc:"Lead service lines, water age, chemistry in the pipe network."}
+        ],
+        cases:[
+          {t:"Flint water crisis (2014–2015)",q:"A source change was made without corrosion control. Which check would you have required, and who should have authority to stop it?"},
+          {t:"Milwaukee Cryptosporidium outbreak (1993)",q:"Treated-water turbidity rose before the outbreak. What monitoring rule would you write?"},
+          {t:"Boston Harbor cleanup and the Deer Island treatment plant",q:"How would you show ratepayers the value of a multibillion-dollar treatment investment?"}
+        ],
+        constraintHints:{physical:"e.g., turbidity target < 0.3 NTU, jar test with alum",economic:"e.g., $20 per group in test kits",manufacturing:"e.g., bench-scale jar tests and filters",time:"e.g., one 3-hour lab",other:"e.g., drinking-water standards, lab waste rules"}},
+      transportation:{name:"Transportation Engineering",icon:"— CE TRACK E",badge:"Traffic · Highways · Mobility",
+        desc:"Highway engineering, traffic operations, transportation planning, pavement, and mobility for all users.",
+        courses:{"50k":["Transportation planning"],"5k":["Highway engineering","Traffic engineering","Pavement design"],"50ft":["Geomatics","Traffic data collection"]},
+        altitude:{"50k":"Who moves through this corridor — drivers, transit riders, cyclists, people walking — and whose trips matter most?","5k":"How do signal timing, lane allocation, and demand interact to set delay and safety?","50ft":"Collect or analyze counts, compute level of service, and defend a design change with the data."},
+        subTopics:[
+          {id:"tr_flow",name:"Traffic Flow & Capacity",desc:"Volume, speed, density, level of service."},
+          {id:"tr_signals",name:"Intersection & Signal Design",desc:"Signal timing, phasing, pedestrian crossings."},
+          {id:"tr_geom",name:"Highway Geometric Design",desc:"Sight distance, curves, grades, cross sections."},
+          {id:"tr_safety",name:"Road Safety & Vulnerable Users",desc:"Crash data, speed management, complete streets."},
+          {id:"tr_pave",name:"Pavement Design & Management",desc:"Loads, materials, deterioration, maintenance timing."}
+        ],
+        cases:[
+          {t:"Times Square pedestrian plazas (NYC, 2009 pilot)",q:"Closing lanes to cars created space for people. What data would convince skeptics it worked?"},
+          {t:"Hypothetical: a busy arterial is proposed for a bus-only lane",q:"Faster buses or less driver delay? Use counts and delay calculations to recommend an option to the city council.",h:true}
+        ],
+        constraintHints:{physical:"e.g., 4-lane arterial, 1,800 veh/h peak, 15 m crosswalk",economic:"e.g., $500k improvement budget in the scenario",manufacturing:"e.g., paint-and-post pilot materials only",time:"e.g., one week of counts",other:"e.g., accessibility requirements, state highway design guide"}},
+      infrastructure:{name:"Construction, Materials & Infrastructure Management",icon:"— CE TRACK F",badge:"Materials · Construction · Life Cycle",
+        desc:"Civil engineering materials, geomatics, engineering economy, construction methods, and infrastructure asset management.",
+        courses:{"50k":["Engineering economy","Legal aspects of construction"],"5k":["Civil engineering materials","Construction engineering","Life-cycle management of constructed facilities"],"50ft":["Concrete and aggregate laboratory","Geomatics"]},
+        altitude:{"50k":"Who pays for infrastructure over its life, and who suffers when maintenance is deferred?","5k":"How do material choice, construction method, and maintenance schedule trade first cost against life-cycle cost?","50ft":"Test materials or estimate costs, and recommend a repair or construction option from the numbers."},
+        subTopics:[
+          {id:"in_concrete",name:"Concrete & Aggregate Testing",desc:"Mix design, strength, durability, curing."},
+          {id:"in_lifecycle",name:"Life-Cycle Cost & Asset Management",desc:"Deterioration curves, maintenance timing, present worth."},
+          {id:"in_construct",name:"Construction Methods & Scheduling",desc:"Sequencing, productivity, risk, constructability."},
+          {id:"in_survey",name:"Geomatics & Site Data",desc:"Surveying, GIS, site measurement accuracy."}
+        ],
+        cases:[
+          {t:"Big Dig ceiling collapse — adhesive anchor creep (2006)",q:"An anchor product was unsuitable for sustained load. What material qualification should construction require?"},
+          {t:"Hypothetical: repair or replace an aging parking garage",q:"Use life-cycle cost and concrete test data to recommend an option to the owner.",h:true}
+        ],
+        constraintHints:{physical:"e.g., f'c = 28 MPa target, 7-day and 28-day breaks",economic:"e.g., present-worth comparison over 30 years",manufacturing:"e.g., lab mixer and standard cylinders",time:"e.g., results by 7-day break",other:"e.g., ASTM concrete testing standards"}}
+    }
+  },
+  // -------------------------------------------------------------------
+  CPE:{name:"Computer Engineering",short:"CPE",accent:"ink",
+    sub:"Digital Logic · Architecture · Embedded · Systems Software · Networks",
+    perspective:"a computer engineering professor who teaches digital systems, computer architecture, and embedded computing",
+    principles:[
+      "Computer engineering lives at the hardware–software boundary. Make students decide where a function belongs and defend it.",
+      "Performance, power, cost, reliability, and security trade against one another — no design wins on all five.",
+      "Failures often come from assumptions that were true in an old context. Ask what changed.",
+      "Use computer-engineering vocabulary: latency, throughput, timing, interrupt, memory hierarchy, power budget, verification, attack surface."
+    ],
+    evidence:"timing or performance measurements, logic or code verification results, power and resource budgets, test coverage, and a design recommendation stating the hardware–software trade-off",
+    stakeholder:"a product manager, operator, or end user",valueFrame:"performance, power, reliability, and user-impact terms",
+    vocab:["logic","fpga","cpu","processor","cache","memory","latency","throughput","timing","clock","interrupt","embedded","microcontroller","firmware","software","operating system","network","packet","security","verilog","power","register","pipeline","real-time"],
+    altitude:{"50k":"Who depends on this computing system, what it must never do, and what value it creates for them.","5k":"How hardware, software, memory, and communication interact — interfaces and trade-offs.","50ft":"Implement, simulate, measure, or verify one block or routine against a requirement."},
+    themes:{t1:"Simulate a processor, cache, or network and test where the model diverges from hardware.",t2:"Apply Boolean algebra, timing analysis, or queueing math and check it against measurement.",t3:"Track timing, queues, or memory use over time — behavior that only appears under load.",t4:"Close a control loop in firmware and judge sampling rate against CPU and power budget.",t5:"Measure latency, power, or error rate and reconcile it with the specification.",t6:"Take an embedded product from requirements to a verified prototype and a defended architecture."},
+    defaultHints:{physical:"e.g., 32 KB RAM, 48 MHz clock, 100 µs interrupt deadline",economic:"e.g., $15 microcontroller board per student",manufacturing:"e.g., FPGA dev board or Arduino-class MCU, no custom PCB",time:"e.g., 2-week sprint with one design review",other:"e.g., no unencrypted credentials, coding standard required"},
+    fallbackCases:[
+      {t:"Pentium FDIV division error (1994)",q:"A rare hardware error affected few users. Was replacing every chip worth the cost?"},
+      {t:"CrowdStrike content-update outage (2024)",q:"What testing gate should every update pass before reaching millions of machines?"},
+      {t:"Hypothetical: a sensor node must run a year on one battery",q:"Faster processor or more sleep? Measure power and recommend a duty cycle to the product manager.",h:true}
+    ],
+    tracks:{
+      digital:{name:"Digital Logic & Hardware Design",icon:"— CPE TRACK A",badge:"Logic · FPGA · Verification",
+        desc:"Digital logic, combinational and sequential design, hardware description languages, FPGAs, and verification.",
+        courses:{"50k":["Introduction to computer engineering"],"5k":["Digital logic","Advanced digital circuit design","Digital design with HDLs"],"50ft":["Digital systems laboratory","FPGA design laboratory"]},
+        altitude:{"50k":"Who relies on this hardware being correct, and what would an error cost them?","5k":"How do logic depth, clock speed, and area trade against power and verification effort?","50ft":"Implement a circuit on an FPGA, verify it with test vectors, and measure timing margin."},
+        subTopics:[
+          {id:"dg_comb",name:"Combinational & Sequential Logic",desc:"Gates, adders, state machines, timing."},
+          {id:"dg_hdl",name:"HDL Design & Simulation",desc:"Verilog/VHDL, testbenches, synthesis."},
+          {id:"dg_timing",name:"Timing Analysis & Clocking",desc:"Setup and hold, critical paths, clock domains."},
+          {id:"dg_verify",name:"Verification & Test Coverage",desc:"Exhaustive vs. random testing, corner cases."}
+        ],
+        cases:[
+          {t:"Pentium FDIV division error (1994)",q:"Missing lookup-table entries caused rare wrong answers. How much verification is enough, and was a full replacement worth the cost?"},
+          {t:"Hypothetical: a traffic-light controller passes simulation but glitches on the board",q:"Timing, metastability, or a missing reset? Diagnose it and defend the fix to the city signal engineer.",h:true}
+        ],
+        constraintHints:{physical:"e.g., 50 MHz clock, ≤ 2,000 logic elements",economic:"e.g., one FPGA board per pair",manufacturing:"e.g., FPGA only, no custom silicon",time:"e.g., 2 lab sessions",other:"e.g., testbench must cover all states"}},
+      architecture:{name:"Computer Architecture & Organization",icon:"— CPE TRACK B",badge:"Processors · Memory · Performance",
+        desc:"Instruction sets, pipelines, memory hierarchy, performance analysis, and hardware security.",
+        courses:{"50k":["Computer organization"],"5k":["Computer architecture","Principles of computer architecture","Operating systems"],"50ft":["Architecture simulation laboratory"]},
+        altitude:{"50k":"Who benefits from a faster processor, and who is exposed if speed creates a security hole?","5k":"How do pipelines, caches, and speculation trade performance against power and security?","50ft":"Simulate or benchmark a design change and quantify its performance and power effect."},
+        subTopics:[
+          {id:"ar_isa",name:"Instruction Sets & Datapaths",desc:"RISC vs. CISC, datapath design, control."},
+          {id:"ar_pipe",name:"Pipelining & Speculation",desc:"Hazards, branch prediction, speculative execution."},
+          {id:"ar_mem",name:"Memory Hierarchy & Caches",desc:"Locality, miss rates, cache design trade-offs."},
+          {id:"ar_perf",name:"Performance & Power Analysis",desc:"CPI, benchmarks, energy per operation."},
+          {id:"ar_sec",name:"Hardware Security",desc:"Side channels, isolation, trusted hardware."}
+        ],
+        cases:[
+          {t:"Meltdown and Spectre speculative-execution vulnerabilities (2018)",q:"A performance feature leaked data. How should architects weigh speed against side-channel risk?"},
+          {t:"Hypothetical: a larger cache raises performance 8% but adds power",q:"Is it worth it for a battery-powered product? Use simulation data to recommend one design.",h:true}
+        ],
+        constraintHints:{physical:"e.g., 64 KB cache budget, 5-stage pipeline",economic:"e.g., free simulators only",manufacturing:"e.g., simulation only",time:"e.g., one-week benchmark study",other:"e.g., report both performance and energy"}},
+      embedded:{name:"Embedded & Real-Time Systems",icon:"— CPE TRACK C",badge:"Microcontrollers · RTOS · Firmware",
+        desc:"Microcontrollers, C programming, interrupts, real-time scheduling, sensors and actuators, and firmware reliability.",
+        courses:{"50k":["Embedded systems design"],"5k":["Microcontrollers using C programming","Real-time systems","Embedded systems"],"50ft":["Embedded systems laboratory","Senior design"]},
+        altitude:{"50k":"What must this embedded device never get wrong, and who is affected if it does?","5k":"How do task priorities, interrupts, and shared resources interact under real-time deadlines?","50ft":"Implement firmware, measure response time and deadline misses, and defend a scheduling choice."},
+        subTopics:[
+          {id:"em_interrupts",name:"Interrupts & I/O",desc:"ISRs, polling vs. interrupts, debouncing."},
+          {id:"em_rtos",name:"Real-Time Scheduling",desc:"Priorities, deadlines, priority inversion."},
+          {id:"em_power",name:"Low-Power Firmware",desc:"Sleep modes, duty cycling, energy budgets."},
+          {id:"em_reliability",name:"Firmware Reliability & Reuse",desc:"Watchdogs, defensive coding, reuse of legacy code."}
+        ],
+        cases:[
+          {t:"Mars Pathfinder priority inversion and resets (1997)",q:"A low-priority task blocked a critical one. Which test would have exposed it before launch?"},
+          {t:"Ariane 5 Flight 501 — reused software overflow (1996)",q:"Code that worked on Ariane 4 failed on a new trajectory. How should reused software be requalified?"},
+          {t:"Hypothetical: a smart lock misses button presses when Wi-Fi is busy",q:"Raise priority, add a buffer, or move the task? Measure latency and recommend one to the product team.",h:true}
+        ],
+        constraintHints:{physical:"e.g., 32 KB RAM, 10 ms response deadline",economic:"e.g., $15 MCU board per student",manufacturing:"e.g., existing dev board, no custom PCB",time:"e.g., 2-week sprint",other:"e.g., watchdog required, coding standard"}},
+      software:{name:"Systems Software & Programming for Engineers",icon:"— CPE TRACK D",badge:"OOP · OS · Data Structures",
+        desc:"Programming, data structures and algorithms, object-oriented design, operating systems, and software quality.",
+        courses:{"50k":["Applied software design"],"5k":["Object-oriented programming for engineers","Data structures and algorithms","Operating systems"],"50ft":["Programming laboratory"]},
+        altitude:{"50k":"Who depends on this software working every day, and what would a failure cost them?","5k":"How do architecture, testing, and deployment practices trade speed of delivery against reliability?","50ft":"Write and test code, measure performance or defects, and defend a design decision with the data."},
+        subTopics:[
+          {id:"sw_ds",name:"Data Structures & Algorithms",desc:"Complexity, choice of structure, performance testing."},
+          {id:"sw_os",name:"Operating Systems Concepts",desc:"Processes, threads, scheduling, memory management."},
+          {id:"sw_test",name:"Testing & Release Engineering",desc:"Unit and integration tests, staged rollout, rollback."},
+          {id:"sw_design",name:"Software Design for Engineering Systems",desc:"Modularity, interfaces, maintainability."}
+        ],
+        cases:[
+          {t:"CrowdStrike content-update outage (July 2024)",q:"A faulty update reached millions of machines at once. What testing and staged-rollout policy would you require?"},
+          {t:"Hypothetical: a lab-data app is fast for 10 users but slow for 300",q:"Change the algorithm or the hardware? Profile it and recommend a fix to the lab manager.",h:true}
+        ],
+        constraintHints:{physical:"e.g., must process 10,000 records in < 1 s",economic:"e.g., free tools only",manufacturing:"e.g., existing lab computers",time:"e.g., 2-week sprint",other:"e.g., automated tests required for every merge"}},
+      networks:{name:"Networks, Communication & Cybersecurity",icon:"— CPE TRACK E",badge:"Networks · IoT · Security",
+        desc:"Computer networks, communication protocols, IoT systems, and security engineering.",
+        courses:{"50k":["Introduction to cybersecurity"],"5k":["Computer networks for engineers","Network security fundamentals"],"50ft":["Networking laboratory"]},
+        altitude:{"50k":"Whose data or safety travels across this network, and what do they expect to be protected?","5k":"How do protocol choice, encryption, and bandwidth trade latency against security and cost?","50ft":"Measure throughput, latency, or vulnerability exposure and recommend a configuration."},
+        subTopics:[
+          {id:"nw_proto",name:"Protocols & Layered Design",desc:"TCP/IP, MQTT, reliability vs. latency."},
+          {id:"nw_iot",name:"IoT System Design",desc:"Device constraints, gateways, updates in the field."},
+          {id:"nw_sec",name:"Security Engineering",desc:"Threat modeling, authentication, encryption, patching."},
+          {id:"nw_perf",name:"Network Performance",desc:"Throughput, latency, packet loss, measurement."}
+        ],
+        cases:[
+          {t:"Meltdown and Spectre disclosure and patching (2018)",q:"Patches cost performance. How should an organization decide which systems to patch first?"},
+          {t:"Hypothetical: a building's IoT sensors use a default password",q:"Force a password change or isolate the network? Weigh security against support burden for the facilities team.",h:true}
+        ],
+        constraintHints:{physical:"e.g., 250 kbps radio, 50 ms latency target",economic:"e.g., Raspberry Pi and ESP32 boards only",manufacturing:"e.g., existing lab network, isolated VLAN",time:"e.g., one-week study",other:"e.g., authorized testing on lab equipment only"}}
+    }
+  },
+  // -------------------------------------------------------------------
+  EE:{name:"Electrical Engineering",short:"EE",accent:"ink",
+    sub:"Circuits · Electronics · Signals · Power · Communications · EM",
+    perspective:"an electrical engineering professor who teaches circuits, electronics, signals, power, and communications",
+    principles:[
+      "Electrical systems turn physics into function — keep every calculation tied to a measurable voltage, current, signal, or power flow.",
+      "Noise, tolerance, and uncertainty are real. A recommendation must state how measured noise or error changes the decision.",
+      "Reliability, safety, and energy efficiency affect people who never see the circuit.",
+      "Use EE vocabulary: impedance, gain, bandwidth, noise, SNR, transfer function, frequency response, power factor, efficiency, reliability."
+    ],
+    evidence:"circuit calculations, oscilloscope or meter measurements, frequency-response or noise data, power and efficiency budgets, and a recommendation that states the trade-off for a specific user",
+    stakeholder:"a facilities operator, utility customer, or product user",valueFrame:"reliability, energy cost, and safety terms",
+    vocab:["circuit","voltage","current","resistor","capacitor","inductor","amplifier","op-amp","transistor","signal","filter","noise","frequency","bandwidth","power","grid","transformer","motor","antenna","modulation","electromagnet","battery","led","sensor","threshold","impedance"],
+    altitude:{"50k":"Who uses or depends on the electrical system, and what reliability, cost, or safety they expect.","5k":"How sources, loads, signals, and controls interact — interfaces and trade-offs.","50ft":"Analyze, build, measure, or simulate one circuit or system and verify it against a requirement."},
+    themes:{t1:"Simulate a circuit or power flow in SPICE or Python and compare it with the bench.",t2:"Apply Kirchhoff's laws, Fourier analysis, or Maxwell's equations and sanity-check against measurement.",t3:"Study transients, battery aging, or load growth — behavior that only appears over time.",t4:"Tune a feedback amplifier or converter loop and judge stability against response.",t5:"Measure noise, response time, or efficiency and reconcile it with the datasheet.",t6:"Design a powered sensing product end-to-end and defend the architecture."},
+    defaultHints:{physical:"e.g., 5 V supply, 100 mA max, SNR ≥ 40 dB",economic:"e.g., $20 parts budget per group",manufacturing:"e.g., breadboard and through-hole parts, no custom PCB",time:"e.g., 2 lab sessions",other:"e.g., low-voltage only, electrical safety checklist"},
+    fallbackCases:[
+      {t:"Northeast blackout (August 2003)",q:"Alarm software failed and trees contacted lines. Which monitoring and maintenance rules would you require?"},
+      {t:"Blue LEDs and efficient white lighting (Nobel Prize 2014)",q:"Who gained most from efficient lighting, and how would you show the value?"},
+      {t:"Hypothetical: choose an alarm threshold for a facilities operator",q:"Use measured noise and response time to set a threshold that balances missed events and false alarms.",h:true}
+    ],
+    tracks:{
+      circuits:{name:"Circuits & Electronics",icon:"— EE TRACK A",badge:"Network Theory · Analog · Devices",
+        desc:"Circuit analysis, analog and digital electronics, amplifiers, filters, and solid-state devices.",
+        courses:{"50k":["Introduction to electrical engineering"],"5k":["Network theory / circuit analysis","Analog circuit design","Solid-state devices"],"50ft":["Electronics laboratory","AC circuit design laboratory"]},
+        altitude:{"50k":"Who uses the product this circuit lives in, and what would a failure or false reading cost them?","5k":"How do gain, bandwidth, noise, and power consumption trade against one another and against cost?","50ft":"Build and measure an amplifier or filter, compare with analysis, and defend a component choice."},
+        subTopics:[
+          {id:"ci_analysis",name:"DC & AC Circuit Analysis",desc:"KVL/KCL, phasors, Thevenin equivalents, power."},
+          {id:"ci_amps",name:"Amplifiers & Op-Amp Design",desc:"Gain, bandwidth, feedback, saturation."},
+          {id:"ci_filters",name:"Filters & Frequency Response",desc:"Passive and active filters, Bode plots."},
+          {id:"ci_noise",name:"Noise & Measurement Error",desc:"Noise sources, SNR, grounding, shielding."},
+          {id:"ci_devices",name:"Semiconductor Devices",desc:"Diodes, BJTs, MOSFETs, switching behavior."}
+        ],
+        cases:[
+          {t:"Hypothetical: a facilities operator needs an alarm threshold for a noisy sensor",q:"Use measured noise and response-time data to recommend a threshold, and justify it against the operator's tolerance for missed events and false alarms.",h:true},
+          {t:"Hypothetical: a cheaper op-amp cuts cost 30% but adds noise",q:"Accept or reject? Measure SNR and defend the choice to the product manager.",h:true}
+        ],
+        constraintHints:{physical:"e.g., ±5 V rails, gain 20–100, bandwidth ≥ 1 kHz",economic:"e.g., $15 parts kit",manufacturing:"e.g., breadboard only",time:"e.g., one 3-hour lab",other:"e.g., low-voltage only"}},
+      signals:{name:"Signals, Systems & Control",icon:"— EE TRACK B",badge:"Signals · DSP · Feedback",
+        desc:"Signals and systems, digital signal processing, sampling, feedback control, and system response.",
+        courses:{"50k":["Introduction to signals and systems"],"5k":["Signals and systems analysis","Digital signal processing","Feedback and control"],"50ft":["Signals laboratory","Controls laboratory"]},
+        altitude:{"50k":"Who acts on the processed signal or controlled output, and what does a wrong decision cost them?","5k":"How do sampling rate, filtering, and controller gain trade response time against noise and stability?","50ft":"Measure a system's step or frequency response and use it to set a filter or controller parameter."},
+        subTopics:[
+          {id:"sg_lti",name:"LTI Systems & Transforms",desc:"Convolution, Laplace and Fourier transforms."},
+          {id:"sg_sampling",name:"Sampling & Digital Filtering",desc:"Aliasing, FIR/IIR filters, quantization."},
+          {id:"sg_detect",name:"Detection & Thresholds",desc:"False alarms vs. missed detections, response time."},
+          {id:"sg_feedback",name:"Feedback Control",desc:"Stability, step response, PID tuning."}
+        ],
+        cases:[
+          {t:"Northeast blackout — failed alarm processing (2003)",q:"Operators lost alarms they relied on. What should a monitoring system do when its own alerting fails?"},
+          {t:"Hypothetical: a vibration monitor must flag bearing faults early",q:"Use measured spectra to choose a filter and threshold, and justify it to the maintenance supervisor.",h:true}
+        ],
+        constraintHints:{physical:"e.g., 1 kHz sampling, 10-bit ADC",economic:"e.g., free DSP software",manufacturing:"e.g., existing DAQ hardware",time:"e.g., one lab session",other:"e.g., report false-alarm and miss rates"}},
+      power:{name:"Power & Energy Systems",icon:"— EE TRACK C",badge:"Grid · Machines · Power Electronics",
+        desc:"Power systems, motors and controls, power electronics, energy storage, and grid reliability.",
+        courses:{"50k":["Energy systems and society"],"5k":["Introduction to power systems","Motors and controls","Power electronics"],"50ft":["Power and machines laboratory"]},
+        altitude:{"50k":"Who loses when the power fails, and how should reliability, cost, and emissions be balanced for them?","5k":"How do generation, storage, transmission, and protection interact during normal and emergency operation?","50ft":"Measure efficiency or power quality, compute losses, and recommend an equipment or operating choice."},
+        subTopics:[
+          {id:"pw_grid",name:"Power Flow & Grid Reliability",desc:"Load flow, contingencies, protection."},
+          {id:"pw_machines",name:"Electric Machines & Drives",desc:"Motors, generators, efficiency, control."},
+          {id:"pw_pe",name:"Power Electronics",desc:"Converters, inverters, switching losses."},
+          {id:"pw_storage",name:"Energy Storage & Renewables",desc:"Batteries, inverter-based resources, frequency response."}
+        ],
+        cases:[
+          {t:"Northeast blackout (August 2003)",q:"Tree contact, alarm failure, and limited situational awareness combined. Which single change would you require first?"},
+          {t:"Texas winter storm grid failure (2021)",q:"Who should pay for resilience against a rare cold event?"},
+          {t:"Hornsdale Power Reserve grid battery (South Australia, 2017)",q:"A battery provided fast frequency response. How would you show its value to grid operators and customers?"}
+        ],
+        constraintHints:{physical:"e.g., 120 V AC bench supply, 1 kW max",economic:"e.g., utility rate $0.20/kWh in the scenario",manufacturing:"e.g., lab motor-generator sets",time:"e.g., 2 lab sessions",other:"e.g., electrical safety training required"}},
+      communications:{name:"Electromagnetics & Communications",icon:"— EE TRACK D",badge:"EM · RF · Wireless",
+        desc:"Engineering electromagnetics, transmission lines, antennas, communication systems, and wireless links.",
+        courses:{"50k":["Introduction to communication systems"],"5k":["Engineering electromagnetics","Engineering communication systems","Antennas and propagation"],"50ft":["RF and communications laboratory"]},
+        altitude:{"50k":"Who depends on this link — emergency responders, rural users, patients — and what coverage do they need?","5k":"How do frequency, antenna choice, and modulation trade range against data rate and power?","50ft":"Measure signal strength or bit-error rate and recommend a configuration."},
+        subTopics:[
+          {id:"cm_em",name:"Electromagnetic Fields & Waves",desc:"Maxwell's equations, propagation, shielding."},
+          {id:"cm_tx",name:"Transmission Lines & Matching",desc:"Impedance matching, reflections, VSWR."},
+          {id:"cm_antenna",name:"Antennas & Link Budgets",desc:"Gain, path loss, coverage."},
+          {id:"cm_mod",name:"Modulation & Error Rates",desc:"AM/FM, digital modulation, BER, SNR."}
+        ],
+        cases:[
+          {t:"Hypothetical: a rural clinic needs a reliable data link",q:"Use a link budget to choose antenna and frequency, and justify the choice to the clinic director.",h:true},
+          {t:"Hypothetical: a campus sensor network drops packets near elevators",q:"Move gateways, change frequency, or add repeaters? Measure and recommend.",h:true}
+        ],
+        constraintHints:{physical:"e.g., 2.4 GHz band, 20 dBm max transmit power",economic:"e.g., $25 radio module budget",manufacturing:"e.g., commercial modules and antennas",time:"e.g., one site survey",other:"e.g., FCC unlicensed-band limits"}},
+      devices:{name:"Devices, Photonics & Energy Storage",icon:"— EE TRACK E",badge:"Semiconductors · LEDs · Batteries",
+        desc:"Semiconductor devices, optoelectronics, battery and energy-storage behavior, and device reliability.",
+        courses:{"50k":["Electrical engineering and society"],"5k":["Solid-state devices","Physical electronics","Optoelectronics"],"50ft":["Device characterization laboratory"]},
+        altitude:{"50k":"Who benefits from a better device, and who is exposed if it overheats or fails?","5k":"How do materials, packaging, and operating limits trade performance against safety and life?","50ft":"Characterize a device (I–V curve, efficiency, temperature rise) and recommend operating limits."},
+        subTopics:[
+          {id:"dv_semi",name:"Semiconductor Device Physics",desc:"pn junctions, transistors, I–V characteristics."},
+          {id:"dv_opto",name:"LEDs & Photodetectors",desc:"Efficiency, wavelength, thermal effects."},
+          {id:"dv_battery",name:"Battery Behavior & Safety",desc:"Capacity, internal resistance, thermal runaway."},
+          {id:"dv_rel",name:"Device Reliability",desc:"Derating, temperature, failure rates."}
+        ],
+        cases:[
+          {t:"Blue LEDs enabling efficient white lighting (Nobel Prize 2014)",q:"Who gained most from efficient lighting, and how would you quantify it?"},
+          {t:"Samsung Galaxy Note7 battery recall (2016)",q:"A thin, high-capacity battery failed in service. How much safety margin should a product give up for size?"},
+          {t:"Boeing 787 lithium-ion battery fire (2013)",q:"What testing would show that one cell's failure cannot spread to its neighbors?"}
+        ],
+        constraintHints:{physical:"e.g., LED current ≤ 20 mA, cell temperature ≤ 45 °C",economic:"e.g., $15 parts budget",manufacturing:"e.g., commercial devices only, no cell modification",time:"e.g., one lab session",other:"e.g., battery safety rules, no puncture or overcharge tests"}}
+    }
+  },
+  // -------------------------------------------------------------------
+  EMECH:{name:"Electromechanical Engineering",short:"EMECH",accent:"ink",
+    sub:"Sensing · Actuation · Embedded Control · System Integration",
+    perspective:"an electromechanical engineering professor who teaches the integration of electrical and mechanical systems",
+    principles:[
+      "Electromechanical design is about coupling: an electrical choice changes a mechanical outcome, and the reverse. Make students trace that coupling explicitly.",
+      "Integration is where failures hide — wiring, heat, vibration, timing, and assumptions at interfaces.",
+      "Many programs call this field mechatronics. Keep the emphasis on how electrical and mechanical decisions affect each other in one system.",
+      "Use electromechanical vocabulary: torque–speed curve, back-EMF, duty cycle, sensor resolution, bandwidth, thermal budget, interface, integration test."
+    ],
+    evidence:"coupled electrical and mechanical calculations, measured sensor and actuator data, integration test results, thermal or power budgets, and a recommendation that names the coupled trade-off",
+    stakeholder:"an operator, maintenance technician, or product user",valueFrame:"reliability, energy, safety, and maintenance-cost terms",
+    vocab:["motor","actuator","sensor","encoder","torque","speed","pwm","duty cycle","current","voltage","microcontroller","controller","feedback","vibration","thermal","heat","gear","mechanism","integration","wiring","battery","solenoid","servo","stepper"],
+    altitude:{"50k":"Who operates or maintains the machine, and what should it do safely on its own?","5k":"How electrical, mechanical, thermal, and software subsystems couple — interfaces and trade-offs.","50ft":"Wire, build, program, or measure one coupled subsystem and verify it against a requirement."},
+    themes:{t1:"Model motor, load, and controller together and test where the coupled model fails.",t2:"Apply circuit and Newtonian equations to one shared system and check against measurement.",t3:"Track heating, wear, or battery drain over a duty cycle.",t4:"Close a position or speed loop and judge stability against power and heat.",t5:"Compare sensor readings with a reference and quantify integration error.",t6:"Integrate a full electromechanical product and defend the architecture."},
+    defaultHints:{physical:"e.g., 12 V supply, motor stall current 2 A, max 60 °C case temperature",economic:"e.g., $40 BOM per group",manufacturing:"e.g., 3D-printed mounts, standard DC motors and drivers",time:"e.g., 3 integration iterations in 2 weeks",other:"e.g., emergency stop required, machine-guarding rules"},
+    fallbackCases:[
+      {t:"Toyota Prius — first mass-produced hybrid (1997)",q:"How did coupling an engine, motors, and battery create value a single power source could not?"},
+      {t:"Peloton Tread+ recall (2021)",q:"What guarding or sensing should a powered treadmill have where children may be present?"},
+      {t:"Hypothetical: a pump motor overheats in a hot equipment room",q:"Bigger motor, better cooling, or lower duty cycle? Measure and recommend to facilities.",h:true}
+    ],
+    tracks:{
+      conversion:{name:"Electromechanical Energy Conversion",icon:"— EMECH TRACK A",badge:"Motors · Drives · Actuators",
+        desc:"Motors, generators, actuators, drive electronics, and matching electrical sources to mechanical loads.",
+        courses:{"50k":["Electromechanical systems"],"5k":["Circuit analysis","Motors and controls","Engineering dynamics"],"50ft":["Electromechanical systems laboratory"]},
+        altitude:{"50k":"Who pays for the energy this machine uses, and who is hurt if it stalls or overheats?","5k":"How do motor constants, gear ratio, and drive voltage trade torque, speed, efficiency, and heat?","50ft":"Measure a motor's torque–speed and current, select a gear ratio, and defend it with the data."},
+        subTopics:[
+          {id:"cv_motors",name:"DC, Stepper & BLDC Motors",desc:"Torque constant, back-EMF, efficiency."},
+          {id:"cv_drives",name:"Motor Drives & PWM",desc:"H-bridges, current limiting, switching losses."},
+          {id:"cv_matching",name:"Load Matching & Gearing",desc:"Gear ratios, inertia matching, duty cycles."},
+          {id:"cv_thermal",name:"Thermal Limits of Machines",desc:"Copper loss, heating, derating."}
+        ],
+        cases:[
+          {t:"Toyota Prius — first mass-produced hybrid (1997)",q:"How did coupling an engine, motors, and battery create value a single power source could not?"},
+          {t:"Hypothetical: a conveyor motor stalls on cold mornings",q:"Bigger motor or new gear ratio? Use torque–speed measurements to recommend a fix to the plant.",h:true}
+        ],
+        constraintHints:{physical:"e.g., 12 V supply, 2 A max, output speed 60 rpm",economic:"e.g., $25 motor and driver budget",manufacturing:"e.g., off-the-shelf gearmotors, 3D-printed couplers",time:"e.g., 2 lab sessions",other:"e.g., current limiting required"}},
+      sensing:{name:"Sensing, Instrumentation & Signal Conditioning",icon:"— EMECH TRACK B",badge:"Sensors · DAQ · Calibration",
+        desc:"Sensors, measurement, signal conditioning, data acquisition, and calibration for electromechanical systems.",
+        courses:{"50k":["Introduction to engineering measurement"],"5k":["Analog circuit design","Signals and systems analysis","Instrumentation"],"50ft":["Measurements and instrumentation laboratory"]},
+        altitude:{"50k":"Who acts on what this sensor reports, and what does a false or late reading cost them?","5k":"How do sensor placement, resolution, filtering, and sampling rate trade accuracy against cost and delay?","50ft":"Calibrate a sensor on a moving system, quantify error, and recommend a design change."},
+        subTopics:[
+          {id:"se_select",name:"Sensor Selection",desc:"Encoders, load cells, accelerometers, current sensors."},
+          {id:"se_cond",name:"Signal Conditioning",desc:"Amplification, filtering, isolation."},
+          {id:"se_daq",name:"Data Acquisition & Sampling",desc:"ADC resolution, sampling rate, aliasing."},
+          {id:"se_cal",name:"Calibration & Uncertainty",desc:"Reference standards, drift, error budgets."}
+        ],
+        cases:[
+          {t:"Peloton Tread+ recall (2021)",q:"What sensing or guarding should detect a person or object near the rear of a running belt?"},
+          {t:"Hypothetical: a machine's load cell reads differently when the motor runs",q:"Shielding, filtering, or relocation? Measure the interference and recommend a fix.",h:true}
+        ],
+        constraintHints:{physical:"e.g., 12-bit ADC, 1 kHz sampling, ±1% accuracy target",economic:"e.g., $30 sensor budget",manufacturing:"e.g., existing DAQ, breadboard conditioning",time:"e.g., one lab session",other:"e.g., report uncertainty with every measurement"}},
+      embedded:{name:"Microcontrollers & Embedded Control",icon:"— EMECH TRACK C",badge:"MCU · Firmware · I/O",
+        desc:"Microcontrollers using C, digital logic, timers, interrupts, and firmware that controls physical hardware.",
+        courses:{"50k":["Electromechanical systems"],"5k":["Digital logic","Microcontrollers using C programming"],"50ft":["Embedded control laboratory","Senior design"]},
+        altitude:{"50k":"What should the machine decide automatically, and when must a person take over?","5k":"How do firmware timing, sensor update rate, and actuator response interact?","50ft":"Program a controller, measure loop timing and response, and defend a design choice."},
+        subTopics:[
+          {id:"mc_io",name:"Digital I/O, Timers & PWM",desc:"GPIO, timers, PWM generation."},
+          {id:"mc_int",name:"Interrupts & Timing",desc:"Latency, jitter, priorities."},
+          {id:"mc_safety",name:"Safety Interlocks in Firmware",desc:"Fault detection, safe states, watchdogs."},
+          {id:"mc_comm",name:"Serial Communication",desc:"I2C, SPI, UART between subsystems."}
+        ],
+        cases:[
+          {t:"Boeing 737 MAX MCAS — one sensor driving automatic control (2018–2019)",q:"How many independent sensors should automatic control need before it acts?"},
+          {t:"Hypothetical: a firmware update makes a gate opener stop short",q:"Roll back, re-tune, or add a sensor? Measure timing and recommend.",h:true}
+        ],
+        constraintHints:{physical:"e.g., 16 MHz MCU, 10 ms control loop",economic:"e.g., Arduino-class board",manufacturing:"e.g., breadboard wiring",time:"e.g., 2-week sprint",other:"e.g., safe state on any fault"}},
+      control:{name:"Dynamics, Feedback Control & Vibration",icon:"— EMECH TRACK D",badge:"Dynamics · Control · Vibration",
+        desc:"Engineering dynamics, system modeling, feedback and control, and vibration in electromechanical systems.",
+        courses:{"50k":["Systems engineering"],"5k":["Engineering dynamics","Feedback and control","Signals and systems analysis"],"50ft":["Controls laboratory"]},
+        altitude:{"50k":"What performance does the user actually notice, and what level of oscillation or delay is acceptable?","5k":"How do mechanical compliance, sensor delay, and controller gain interact to set stability?","50ft":"Identify a system model from data, tune a controller, and defend the tuning with measured response."},
+        subTopics:[
+          {id:"ct_model",name:"Coupled System Modeling",desc:"Motor–load models, transfer functions."},
+          {id:"ct_tune",name:"PID Tuning & Stability",desc:"Overshoot, settling, margins."},
+          {id:"ct_vib",name:"Vibration & Resonance",desc:"Natural frequencies, damping, isolation."},
+          {id:"ct_sysid",name:"System Identification",desc:"Step and frequency tests, parameter fitting."}
+        ],
+        cases:[
+          {t:"Hypothetical: a camera gimbal oscillates on a moving vehicle",q:"Stiffer mount, lower gain, or a notch filter? Use measured response to recommend a fix.",h:true},
+          {t:"Hypothetical: a pick-and-place arm overshoots and drops parts",q:"Faster cycle or better accuracy? Tune and defend the trade-off to the line supervisor.",h:true}
+        ],
+        constraintHints:{physical:"e.g., overshoot ≤ 10%, settling ≤ 0.5 s",economic:"e.g., existing motor and encoder kit",manufacturing:"e.g., 3D-printed linkages",time:"e.g., 3 tuning iterations",other:"e.g., report stability margins"}},
+      integration:{name:"Electromechanical System Integration & Thermal Management",icon:"— EMECH TRACK E",badge:"Integration · Heat · Reliability",
+        desc:"Integrating mechanical structure, electronics, batteries, and heat transfer into reliable products.",
+        courses:{"50k":["Senior design"],"5k":["Engineering heat transfer","Materials science","Electromechanical systems"],"50ft":["Senior design laboratory"]},
+        altitude:{"50k":"Who is at risk if a battery, motor, or enclosure fails, and what reliability do they expect?","5k":"How do enclosure, heat paths, wiring, and vibration interact with electrical performance?","50ft":"Run an integration or thermal test, find the weakest interface, and recommend a fix."},
+        subTopics:[
+          {id:"ig_thermal",name:"Thermal Management of Electronics",desc:"Heat paths, heat sinks, enclosure airflow."},
+          {id:"ig_battery",name:"Battery Pack Integration",desc:"Cell protection, thermal runaway, enclosure design."},
+          {id:"ig_interfaces",name:"Interfaces & Integration Testing",desc:"Connectors, wiring, vibration, test plans."},
+          {id:"ig_safety",name:"Product Safety & Guarding",desc:"Pinch points, emergency stops, standards."}
+        ],
+        cases:[
+          {t:"Boeing 787 lithium-ion battery fire (2013)",q:"What integration test should show that one failing cell cannot spread to others?"},
+          {t:"Self-balancing scooter (hoverboard) recalls for battery overheating (2016)",q:"What should a low-cost product be required to prove about its battery pack before sale?"},
+          {t:"Peloton Tread+ recall (2021)",q:"Which guarding and sensing trade-offs would you make for a powered product used at home?"}
+        ],
+        constraintHints:{physical:"e.g., enclosure 150 × 100 × 60 mm, internal temperature ≤ 50 °C",economic:"e.g., $40 BOM",manufacturing:"e.g., 3D-printed enclosure, commercial battery with protection board",time:"e.g., 2-hour thermal soak test",other:"e.g., battery safety rules, emergency stop"}}
+    }
+  },
+  // -------------------------------------------------------------------
+  ENG:{name:"Engineering",short:"ENG",accent:"ink",
+    sub:"First-Year · Interdisciplinary · Systems · Design · Sustainability",
+    perspective:"an engineering professor who teaches general, interdisciplinary, first-year, and systems-oriented engineering courses",
+    principles:[
+      "This is general engineering: do not assume a single discipline. Draw on whatever physics, computing, and design the course actually uses.",
+      "Systems thinking matters most here — requirements, interfaces, units, and verification across disciplines.",
+      "First-year students can reason at the system level. Match technical depth to prior knowledge, not ambition.",
+      "Use broad engineering vocabulary: requirement, constraint, prototype, test, model, uncertainty, trade study, stakeholder, verification."
+    ],
+    evidence:"requirements and constraint lists, simple models or calculations with units checked, prototype test data, a trade study comparing alternatives, and a recommendation to a real or hypothetical client",
+    stakeholder:"a client, community partner, or end user",valueFrame:"user benefit, cost, and feasibility terms",
+    vocab:["requirement","constraint","prototype","test","model","design","system","unit","measurement","data","trade study","client","user","sustainab","energy","project","iteration","specification","verification"],
+    altitude:{"50k":"Who the project serves, what problem matters to them, and what value a solution would create.","5k":"How requirements, subsystems, and disciplines interact — interfaces and trade-offs.","50ft":"Build, measure, code, or calculate one part and verify it against a requirement."},
+    themes:{t1:"Write a simple model or spreadsheet and test it against a physical prototype.",t2:"Use conservation laws or unit analysis to check a design before building it.",t3:"Observe how a prototype or system changes with repeated use.",t4:"Add a simple sensor-and-response loop to a prototype and judge its behavior.",t5:"Design a fair test with repeat trials and use the data to choose between options.",t6:"Take a client problem from needs to a prototype and a defended recommendation."},
+    defaultHints:{physical:"e.g., prototype fits in a 30 cm cube, operates for 10 minutes",economic:"e.g., $25 per team from the makerspace",manufacturing:"e.g., cardboard, laser cutting, 3D printing, hand tools",time:"e.g., 3 build-test cycles over 3 weeks",other:"e.g., makerspace safety rules, client sign-off"},
+    fallbackCases:[
+      {t:"Mars Climate Orbiter units mismatch (1999)",q:"Two teams used different units at an interface. What check would you require at every handoff?"},
+      {t:"Embrace low-cost infant warmer",q:"How did designing for a specific user change the requirements?"},
+      {t:"Hypothetical: a campus office asks students to reduce wasted food in the dining hall",q:"Define the problem, test two ideas, and recommend one to the dining manager with data.",h:true}
+    ],
+    tracks:{
+      firstyear:{name:"First-Year Engineering Design & Problem Solving",icon:"— ENG TRACK A",badge:"Intro · Design · Teamwork",
+        desc:"Introduction to engineering, first-year design projects, problem definition, prototyping, and teamwork.",
+        courses:{"50k":["Introduction to engineering","First-year seminar"],"5k":["First-year engineering design","Applied engineering analysis"],"50ft":["Makerspace and prototyping laboratory"]},
+        altitude:{"50k":"Whose problem is this, and how would we know a solution actually helped them?","5k":"Which requirements conflict, and how do we choose among them?","50ft":"Build two quick prototypes, test them fairly, and use the data to pick one."},
+        subTopics:[
+          {id:"fy_define",name:"Problem Definition & User Needs",desc:"Interviews, observation, problem statements."},
+          {id:"fy_ideate",name:"Ideation & Concept Selection",desc:"Brainstorming, decision matrices."},
+          {id:"fy_proto",name:"Rapid Prototyping",desc:"Low-fidelity builds, iteration, fabrication basics."},
+          {id:"fy_test",name:"Fair Testing & Simple Data Analysis",desc:"Repeat trials, averages, variation."},
+          {id:"fy_comm",name:"Communicating to a Client",desc:"Pitches, posters, design reviews."}
+        ],
+        cases:[
+          {t:"Embrace low-cost infant warmer",q:"How did designing for clinics without reliable power change the requirements?"},
+          {t:"Dyson cyclonic vacuum — 5,127 prototypes",q:"How do you decide when one more prototype is worth it?"},
+          {t:"Hypothetical: a community garden needs a way to water plants while volunteers are away",q:"Compare two prototypes with measured water delivery and recommend one to the garden coordinator.",h:true}
+        ],
+        constraintHints:{physical:"e.g., fits on a desk, runs on 4 AA batteries",economic:"e.g., $25 per team",manufacturing:"e.g., cardboard, hot glue, laser-cut acrylic",time:"e.g., 3 build-test cycles",other:"e.g., makerspace safety training"}},
+      systems:{name:"Engineering Systems & Modeling",icon:"— ENG TRACK B",badge:"Systems · Interfaces · Requirements",
+        desc:"Systems engineering, modeling across disciplines, requirements flow-down, interfaces, and verification.",
+        courses:{"50k":["Introduction to engineering systems"],"5k":["Systems (dynamic modeling)","Engineering junior design","Distributed systems and fields"],"50ft":["Engineering design laboratory"]},
+        altitude:{"50k":"What is the system for, and which stakeholders define success differently?","5k":"Where are the interfaces, and which assumptions must hold across them?","50ft":"Verify one interface or model against data and record what the check proved."},
+        subTopics:[
+          {id:"sy_req",name:"Requirements & Flow-Down",desc:"Needs to requirements, traceability."},
+          {id:"sy_interface",name:"Interfaces & Units",desc:"Interface control, unit consistency, handoffs."},
+          {id:"sy_model",name:"Cross-Disciplinary Modeling",desc:"Lumped models across mechanical, electrical, thermal domains."},
+          {id:"sy_vv",name:"Verification & Validation",desc:"Test plans, independent checks."}
+        ],
+        cases:[
+          {t:"Mars Climate Orbiter units mismatch (1999)",q:"What interface check would you require at every team handoff?"},
+          {t:"Hubble Space Telescope mirror flaw (found 1990)",q:"A test instrument was itself wrong. How should a team independently verify a critical measurement?"},
+          {t:"Hypothetical: two student teams' subsystems don't fit at integration",q:"Write the interface requirement that would have prevented it, and recommend a fix.",h:true}
+        ],
+        constraintHints:{physical:"e.g., interface tolerance ±0.5 mm, SI units throughout",economic:"e.g., $50 per team",manufacturing:"e.g., makerspace tools",time:"e.g., integration test in week 6",other:"e.g., interface document signed by both teams"}},
+      measurement:{name:"Engineering Measurement & Experimentation",icon:"— ENG TRACK C",badge:"Experiments · Uncertainty · Data",
+        desc:"Experimental design, sensors, uncertainty, statistics, and data-based decisions across disciplines.",
+        courses:{"50k":["Engineering experimentation"],"5k":["Probability and statistics for engineers","Experimental methods"],"50ft":["Experimental engineering laboratory"]},
+        altitude:{"50k":"Who will act on this measurement, and what does being wrong cost them?","5k":"How do instrument choice, sample size, and test design trade cost against confidence?","50ft":"Run an experiment with replicates, compute uncertainty, and decide whether the data supports a claim."},
+        subTopics:[
+          {id:"ms_design",name:"Experimental Design",desc:"Variables, controls, replicates."},
+          {id:"ms_unc",name:"Measurement Uncertainty",desc:"Error sources, propagation, calibration."},
+          {id:"ms_stats",name:"Statistics for Decisions",desc:"Confidence intervals, comparison of means."},
+          {id:"ms_phone",name:"Smartphone & Low-Cost Sensing",desc:"Phone sensors (e.g., phyphox), DAQ basics."}
+        ],
+        cases:[
+          {t:"Hubble Space Telescope mirror flaw (found 1990)",q:"Conflicting test results were set aside. What rule would you write for resolving disagreement between instruments?"},
+          {t:"Hypothetical: a phone accelerometer and a lab sensor disagree on vibration",q:"Which do you trust? Design the comparison and recommend a measurement method to the lab manager.",h:true}
+        ],
+        constraintHints:{physical:"e.g., phone sensors only, 100 Hz sampling",economic:"e.g., free apps and existing equipment",manufacturing:"e.g., simple fixtures",time:"e.g., one lab session",other:"e.g., report uncertainty with every claim"}},
+      sustainability:{name:"Sustainability, Energy & Society",icon:"— ENG TRACK D",badge:"Energy · Environment · Ethics",
+        desc:"Sustainable engineering, energy use, life-cycle thinking, ethics, and engineering in society.",
+        courses:{"50k":["Engineering and society","Sustainable engineering"],"5k":["Introduction to thermodynamics","Introduction to environmental engineering"],"50ft":["Energy audit project"]},
+        altitude:{"50k":"Who benefits and who bears the cost when energy or materials are used differently?","5k":"How do energy, cost, emissions, and convenience trade against one another?","50ft":"Measure energy use or waste and recommend a change backed by the numbers."},
+        subTopics:[
+          {id:"su_energy",name:"Energy Audits & Efficiency",desc:"Measuring use, savings, payback."},
+          {id:"su_lca",name:"Life-Cycle Thinking",desc:"Materials, manufacturing, use, end of life."},
+          {id:"su_ethics",name:"Engineering Ethics & Public Interest",desc:"Codes of ethics, equity, public safety."},
+          {id:"su_water",name:"Water & Public Infrastructure",desc:"Treatment, access, public health."}
+        ],
+        cases:[
+          {t:"Boston Harbor cleanup and the Deer Island treatment plant",q:"How would you show residents the value of a large environmental investment?"},
+          {t:"Flint water crisis (2014–2015)",q:"What should an engineer do when a cost-saving decision threatens public health?"},
+          {t:"Hypothetical: a residence hall wants to cut electricity use 15%",q:"Measure loads and recommend the change with the best payback to the facilities director.",h:true}
+        ],
+        constraintHints:{physical:"e.g., plug-load meters only",economic:"e.g., payback ≤ 3 years",manufacturing:"e.g., no permanent building changes",time:"e.g., 2-week measurement period",other:"e.g., building-access permission required"}},
+      computing:{name:"Engineering Computing & Data",icon:"— ENG TRACK E",badge:"Programming · Data · Models",
+        desc:"Programming for engineers, numerical methods, data analysis, and computational decision support.",
+        courses:{"50k":["Introduction to engineering computing"],"5k":["Programming for engineers","Numerical methods"],"50ft":["Computing laboratory"]},
+        altitude:{"50k":"Who relies on the software's answer, and what happens if it is wrong?","5k":"How do model assumptions, data quality, and code reuse affect trust in the result?","50ft":"Write code to analyze real data, test it, and defend the recommendation it supports."},
+        subTopics:[
+          {id:"cp_prog",name:"Programming Fundamentals",desc:"Python/MATLAB, functions, testing."},
+          {id:"cp_num",name:"Numerical Methods",desc:"Root finding, integration, error."},
+          {id:"cp_data",name:"Data Analysis & Visualization",desc:"Cleaning, plotting, summary statistics."},
+          {id:"cp_reuse",name:"Code Reuse & Assumptions",desc:"Units, ranges, documentation, testing reused code."}
+        ],
+        cases:[
+          {t:"Ariane 5 Flight 501 — reused software overflow (1996)",q:"Software reused from an older rocket failed on a new trajectory. How should reused code be retested?"},
+          {t:"Mars Climate Orbiter units mismatch (1999)",q:"How would you make units impossible to confuse in your own code?"},
+          {t:"Hypothetical: a spreadsheet used for campus energy billing has a hidden formula error",q:"Find it with tests and recommend a verification process to the finance office.",h:true}
+        ],
+        constraintHints:{physical:"e.g., dataset of 10,000 rows",economic:"e.g., free tools only",manufacturing:"e.g., existing laptops",time:"e.g., one-week assignment",other:"e.g., code must include tests"}},
+      capstone:{name:"Capstone, Clinic & Project-Based Design",icon:"— ENG TRACK F",badge:"Clients · Projects · Delivery",
+        desc:"Junior and senior design, engineering clinic with external clients, project management, and delivery.",
+        courses:{"50k":["Engineering senior design"],"5k":["Engineering junior design","Engineering clinic"],"50ft":["Senior design laboratory"]},
+        altitude:{"50k":"What does the client actually need, and what value would a delivered solution create?","5k":"How do scope, schedule, budget, and technical risk trade against one another?","50ft":"Test the riskiest subsystem first and use the result to re-plan the project."},
+        subTopics:[
+          {id:"cs_scope",name:"Scoping with a Client",desc:"Needs, deliverables, success criteria."},
+          {id:"cs_risk",name:"Technical Risk & Planning",desc:"Risk registers, early testing, schedule."},
+          {id:"cs_trade",name:"Trade Studies & Design Reviews",desc:"Weighted criteria, review boards."},
+          {id:"cs_deliver",name:"Delivery & Handoff",desc:"Documentation, maintenance, client training."}
+        ],
+        cases:[
+          {t:"Dyson cyclonic vacuum — 5,127 prototypes",q:"When does persistence become wasted effort, and what evidence tells you?"},
+          {t:"Hypothetical: a client changes a key requirement at mid-semester review",q:"Accept, push back, or renegotiate scope? Use schedule and test data to recommend a path.",h:true}
+        ],
+        constraintHints:{physical:"e.g., client specification document",economic:"e.g., $500 project budget",manufacturing:"e.g., makerspace plus one vendor order",time:"e.g., 14-week semester with 3 reviews",other:"e.g., client sign-off at each review"}}
+    }
+  },
+  // -------------------------------------------------------------------
+  ROB:{name:"Robotics Engineering",short:"ROB",accent:"ink",
+    sub:"Perception · Planning · Control · Actuation · Human–Robot Interaction",
+    perspective:"a robotics engineering professor who teaches sensing, perception, planning, control, actuation, and human–robot interaction",
+    principles:[
+      "A robot is a loop: sense → perceive → plan → act → sense again. Every activity should make students trace where that loop can break.",
+      "Robots work around people. Human needs, trust, and safety are design requirements, not afterthoughts.",
+      "Uncertainty is everywhere — in sensors, maps, models, and human behavior. Ask how the robot behaves when it is unsure.",
+      "Use robotics vocabulary: kinematics, workspace, localization, mapping, path planning, control loop, perception error, autonomy level, human–robot interaction."
+    ],
+    evidence:"kinematic or dynamic calculations, sensor and perception measurements, task success and failure rates, timing data, user or safety observations, and a recommendation about autonomy or design",
+    stakeholder:"an operator, end user, or person sharing space with the robot",valueFrame:"task performance, safety, and human-trust terms",
+    vocab:["robot","kinemat","workspace","gripper","manipulator","mobile","localiz","mapping","slam","path","planning","perception","camera","lidar","sensor","control","actuator","servo","autonomy","human","navigation","obstacle","ros","trajectory"],
+    altitude:{"50k":"Who the robot serves or works beside, what it should decide on its own, and what value it creates.","5k":"How sensing, perception, planning, control, and actuation interact — interfaces and trade-offs.","50ft":"Implement, measure, or test one capability (perception, planning, control) against a requirement."},
+    themes:{t1:"Simulate a robot in software and test where simulation diverges from hardware.",t2:"Apply kinematics or dynamics to predict motion before commanding it.",t3:"Track drift, battery use, or wear over a long robot run.",t4:"Tune a motion controller and judge accuracy against speed and safety.",t5:"Measure perception or task success rates and reconcile them with expectations.",t6:"Integrate a full robot for a real user task and defend its autonomy level."},
+    defaultHints:{physical:"e.g., 2 kg payload, 0.5 m/s max speed, 30 cm workspace",economic:"e.g., existing robot kit plus $30 in parts",manufacturing:"e.g., 3D-printed end effector, standard servos",time:"e.g., 3 test runs per session",other:"e.g., emergency stop, operating zone marked, ROS coding standard"},
+    fallbackCases:[
+      {t:"Uber ATG automated test vehicle crash (Tempe, 2018)",q:"The system did not classify a pedestrian in time. What should a robot do when perception is unsure?"},
+      {t:"Robotic surgery adoption (da Vinci, FDA clearance 2000)",q:"Who gained from robotic surgery, and what did hospitals and surgeons have to give up?"},
+      {t:"Hypothetical: a delivery robot must share hallways with students",q:"Set speed and stopping distance. Use measured detection range to defend the choice to campus safety.",h:true}
+    ],
+    tracks:{
+      mechanisms:{name:"Robot Kinematics, Dynamics & Mechanisms",icon:"— ROB TRACK A",badge:"Kinematics · Manipulators · Mechanisms",
+        desc:"Forward and inverse kinematics, manipulator dynamics, mechanisms, end effectors, and workspace design.",
+        courses:{"50k":["Introduction to robotics"],"5k":["Mechanical fundamentals for robotics","Engineering dynamics","Robotics engineering I"],"50ft":["Robotics laboratory"]},
+        altitude:{"50k":"What task does the user need done, and what reach, speed, and safety would make the robot useful to them?","5k":"How do link lengths, joint limits, and actuator torque trade workspace against payload and speed?","50ft":"Compute and measure arm position error, and recommend a design or calibration change."},
+        subTopics:[
+          {id:"mk_fk",name:"Forward & Inverse Kinematics",desc:"DH parameters, joint space vs. task space."},
+          {id:"mk_ws",name:"Workspace & Reachability",desc:"Reach, singularities, joint limits."},
+          {id:"mk_dyn",name:"Manipulator Dynamics & Torque",desc:"Gravity loads, actuator sizing."},
+          {id:"mk_grip",name:"End Effectors & Grasping",desc:"Grippers, compliance, object variability."}
+        ],
+        cases:[
+          {t:"Hypothetical: a home-assist arm must reach a kitchen shelf for a wheelchair user",q:"Longer reach or higher payload? Use workspace and torque calculations to recommend a design to the user.",h:true},
+          {t:"Hypothetical: a gripper drops 1 in 10 parts on a sorting line",q:"Change the gripper, the speed, or the part orientation? Measure and recommend.",h:true}
+        ],
+        constraintHints:{physical:"e.g., 4-DOF arm, 0.5 kg payload, 40 cm reach",economic:"e.g., existing servos plus $20",manufacturing:"e.g., 3D-printed links",time:"e.g., 2 lab sessions",other:"e.g., e-stop within reach"}},
+      perception:{name:"Perception & Sensing",icon:"— ROB TRACK B",badge:"Cameras · Lidar · Sensor Fusion",
+        desc:"Robot sensors, signal processing, computer vision, sensor fusion, and handling perception uncertainty.",
+        courses:{"50k":["Introduction to robotics"],"5k":["Robot sensors and signals","Signals and systems analysis","Computer vision"],"50ft":["Perception laboratory"]},
+        altitude:{"50k":"Who is affected when the robot misperceives — and what level of misses is acceptable to them?","5k":"How do sensor type, placement, and fusion trade detection range against cost, compute, and false alarms?","50ft":"Measure detection performance in realistic conditions and set a threshold or sensor configuration."},
+        subTopics:[
+          {id:"pc_sensors",name:"Robot Sensors & Noise",desc:"IMUs, encoders, ultrasonic, lidar, cameras."},
+          {id:"pc_vision",name:"Computer Vision & Object Detection",desc:"Detection, classification, lighting effects."},
+          {id:"pc_fusion",name:"Sensor Fusion & Filtering",desc:"Kalman filters, complementary filters."},
+          {id:"pc_unc",name:"Perception Uncertainty & Safe Behavior",desc:"Confidence, fallback actions, edge cases."}
+        ],
+        cases:[
+          {t:"Uber ATG automated test vehicle crash (Tempe, 2018)",q:"The system did not settle on a classification in time. What should a robot do when perception is unsure?"},
+          {t:"Hypothetical: a warehouse robot misses black objects on a dark floor",q:"New sensor, new lighting, or slower speed? Measure detection rates and recommend.",h:true}
+        ],
+        constraintHints:{physical:"e.g., 2D lidar, 10 Hz update, 3 m detection range",economic:"e.g., existing sensor kit",manufacturing:"e.g., 3D-printed sensor mounts",time:"e.g., 3 test runs",other:"e.g., report false-positive and miss rates"}},
+      autonomy:{name:"Planning, Localization & Autonomy",icon:"— ROB TRACK C",badge:"Mapping · Planning · Navigation",
+        desc:"Localization, mapping, path planning, navigation, and decision-making under uncertainty.",
+        courses:{"50k":["Autonomous systems"],"5k":["Localization, mapping, and navigation","Robot motion planning","Robotics engineering II"],"50ft":["Autonomous robotics laboratory"]},
+        altitude:{"50k":"How much should this robot decide on its own, and who is accountable when it chooses wrong?","5k":"How do map quality, localization error, and planning horizon trade speed against safety?","50ft":"Run a navigation task, measure path error and success rate, and defend a planner setting."},
+        subTopics:[
+          {id:"au_local",name:"Localization & Odometry",desc:"Dead reckoning, drift, landmark correction."},
+          {id:"au_map",name:"Mapping & SLAM",desc:"Occupancy grids, map quality."},
+          {id:"au_plan",name:"Path & Motion Planning",desc:"A*, RRT, cost functions, safety margins."},
+          {id:"au_decide",name:"Decision-Making & Autonomy Levels",desc:"State machines, when to stop or ask for help."}
+        ],
+        cases:[
+          {t:"NASA Perseverance AutoNav self-driving on Mars",q:"With minutes of communication delay, what should a rover be trusted to decide on its own?"},
+          {t:"Uber ATG automated test vehicle crash (Tempe, 2018)",q:"How should responsibility be shared between an automated system and its safety operator?"},
+          {t:"Hypothetical: a campus delivery robot takes slow, safe routes",q:"Faster routes or bigger safety margins? Measure and recommend to the dining service.",h:true}
+        ],
+        constraintHints:{physical:"e.g., 0.5 m/s max speed, 20 cm obstacle clearance",economic:"e.g., existing mobile base",manufacturing:"e.g., ROS on existing compute",time:"e.g., 5 navigation trials",other:"e.g., marked test area only"}},
+      control:{name:"Robot Control & Actuation",icon:"— ROB TRACK D",badge:"Feedback · Motors · Embedded",
+        desc:"Feedback control, actuators, motor drives, embedded control, and microcontroller communication for robots.",
+        courses:{"50k":["Introduction to robot controls"],"5k":["Feedback and control","Electrical fundamentals for robotics","Microcontroller and communication"],"50ft":["Robot controls laboratory"]},
+        altitude:{"50k":"What motion quality does the user notice, and what failure would be dangerous?","5k":"How do actuator limits, sensor rate, and controller gain interact to set accuracy and stability?","50ft":"Tune a joint or wheel controller, measure tracking error, and defend the tuning."},
+        subTopics:[
+          {id:"rc_pid",name:"Joint & Wheel Control",desc:"PID, feedforward, tracking error."},
+          {id:"rc_act",name:"Actuators & Drives",desc:"Servos, DC motors, steppers, saturation."},
+          {id:"rc_embed",name:"Embedded Control & Communication",desc:"Microcontrollers, buses, timing."},
+          {id:"rc_force",name:"Force & Compliance Control",desc:"Contact, impedance, safe interaction."}
+        ],
+        cases:[
+          {t:"Hypothetical: a line-following robot oscillates at higher speed",q:"Lower speed or retune? Measure tracking error and recommend a setting to the competition team.",h:true},
+          {t:"Hypothetical: a collaborative arm must stop on contact with a person",q:"How fast must it detect and stop? Measure response and defend a limit.",h:true}
+        ],
+        constraintHints:{physical:"e.g., 6 V servos, 50 Hz control loop",economic:"e.g., existing kit",manufacturing:"e.g., standard servos and microcontroller",time:"e.g., 3 tuning iterations",other:"e.g., e-stop tested before each run"}},
+      hri:{name:"Human–Robot Interaction & Robots in Society",icon:"— ROB TRACK E",badge:"HRI · Safety · Ethics",
+        desc:"Human evaluation of robots, interaction design, trust, assistive and medical robotics, and robots at work.",
+        courses:{"50k":["Robots and society"],"5k":["Human evaluation of robots","Medical robotics and assistive technologies"],"50ft":["Robotics senior design"]},
+        altitude:{"50k":"Whose work or life does the robot change, and who gains or loses?","5k":"How do autonomy level, interface design, and safety features trade efficiency against trust?","50ft":"Run a small user study or task test and use the results to redesign an interaction."},
+        subTopics:[
+          {id:"hr_trust",name:"Trust & Transparency",desc:"Communicating intent and uncertainty to people."},
+          {id:"hr_safety",name:"Shared-Space Safety",desc:"Speed and separation, contact limits, standards."},
+          {id:"hr_assist",name:"Assistive & Medical Robotics",desc:"User needs, accessibility, clinical adoption."},
+          {id:"hr_work",name:"Robots, Work & Society",desc:"Job design, productivity, equity."}
+        ],
+        cases:[
+          {t:"Robotic surgery adoption (da Vinci, FDA clearance 2000)",q:"Who gained from robotic surgery, and what did hospitals and surgeons give up?"},
+          {t:"Robots sent into Fukushima Daiichi reactor buildings (2011)",q:"What did robots need to do that people could not, and what limited them?"},
+          {t:"Warehouse mobile robotics (Kiva/Amazon)",q:"Who gains and who loses when robots bring shelves to workers?"}
+        ],
+        constraintHints:{physical:"e.g., robot speed ≤ 0.3 m/s near people",economic:"e.g., existing platform",manufacturing:"e.g., interface changes only",time:"e.g., 5 participants, 10 minutes each",other:"e.g., IRB approval needed for studies beyond classmates' informal feedback"}}
+    }
+  }
+};
+
+// Display order (alphabetical, matching Wentworth's program list).
+const DISCIPLINE_ORDER = ["AE","BIO","BME","CE","CPE","EE","EMECH","ENG","ME","ROB"];
+
+// Migrate the rich v1.6 ME/AE tracks into the shared model.
+(function migrateLegacyTracks(){
+  function merge(legacy, extras){
+    const out = {};
+    Object.entries(legacy).forEach(([k,t])=>{
+      const e = extras[k] || {};
+      out[k] = Object.assign({}, t, {altitude:e.altitude||null, cases:e.cases||[]});
+      delete out[k].caseSuggestions;
+    });
+    return out;
+  }
+  DISCIPLINES.ME.tracks = merge(ME_TRACKS, ME_EXTRAS);
+  DISCIPLINES.AE.tracks = merge(AE_TRACKS, AE_EXTRAS);
+})();
+
+
+const STOP_WORDS = ["students","student","will","able","with","from","that","this","their","into","engineering","introduction","fundamentals","principles","applied","course","general","selected","topic","analysis","systems","system"];
 
 const PART_SEP = "===EU_CARD_SEPARATOR===";
 
 // =====================================================================
-// STATE
+// STATE (one shared model for all ten programs)
 // =====================================================================
 const state = {
   discipline:"ME",
   course:"",topic:"",level:"",classSize:"",prerequisites:"",
-  meTrack:null, meSubTopics:[],
-  aeTrack:null, aeSubTopics:[],
+  track:null, subTopics:[],
   designTheme:null, viewLevel:null, caseHook:null, caseCustom:"",
   primary3c:null, secondary3c:null, selectingRole:"primary",
   habits:[], behaviors:[],
@@ -888,203 +1912,258 @@ const state = {
 };
 
 // =====================================================================
-// DISCIPLINE
+// DISCIPLINE HELPERS
 // =====================================================================
-function setDiscipline(disc) {
-  state.discipline = disc;
-  const isAE = disc === "AE";
-  document.getElementById("discBtnME").className = "disc-btn" + (isAE ? "" : " active-me");
-  document.getElementById("discBtnAE").className = "disc-btn" + (isAE ? " active-ae" : "");
-  // Toggle sections
-  document.getElementById("meTrackSection").style.display = isAE ? "none" : "block";
-  document.getElementById("meSubTopicSection").style.display = "none";
-  document.getElementById("aeTrackSection").style.display = isAE ? "block" : "none";
-  document.getElementById("aeSubTopicSection").style.display = "none";
-  // Shared design-context sections — available to BOTH disciplines
-  document.getElementById("themeSection").style.display = "block";
-  document.getElementById("viewSection").style.display = "block";
-  document.getElementById("caseSection").style.display = "block";
-  document.getElementById("themeSection").classList.toggle("ae-sec", isAE);
-  document.getElementById("viewSection").classList.toggle("ae-sec", isAE);
-  document.getElementById("caseSection").classList.toggle("ae-sec", isAE);
-  // Panel accent
-  document.getElementById("panelNum1").className = "panel-num" + (isAE ? " ae" : "");
-  document.getElementById("panelNum5").className = "panel-num" + (isAE ? " ae" : "");
-  // Generate button accent
-  document.getElementById("generateBtn").className = "btn " + (isAE ? "ae-primary" : "primary");
-  // Step 1 next button
-  document.getElementById("step1Next").className = "btn " + (isAE ? "ae-primary" : "primary");
-  // Reset track sub-topics if switching
-  state.meSubTopics = [];
-  state.aeSubTopics = [];
-  state.caseHook = null;
-  renderThemes();
-  renderViewLevels();
-  renderCourseRef();
-  renderCaseChips();
-  updateConstraintHints();
+function disc() { return DISCIPLINES[state.discipline]; }
+function isAEAccent() { return disc().accent === "ae"; }
+// Returns the selected track object for the active discipline, or null.
+function activeTrack() {
+  const d = disc();
+  return (state.track && d.tracks && d.tracks[state.track]) ? d.tracks[state.track] : null;
+}
+function trackLabel() {
+  const t = activeTrack();
+  return t ? t.name : `General ${disc().name} (no specialization selected)`;
+}
+function subTopicNames() {
+  const t = activeTrack();
+  if (!t) return [];
+  return state.subTopics.map(id => { const s = t.subTopics.find(x => x.id === id); return s ? s.name : null; }).filter(Boolean);
+}
+function selectedCase() {
+  if (state.caseCustom) return {t:state.caseCustom, q:"", custom:true};
+  return state.caseHook || null;
+}
+function caseOptions() {
+  const t = activeTrack();
+  return (t && t.cases && t.cases.length) ? t.cases : disc().fallbackCases;
 }
 
 // =====================================================================
-// ME TRACK RENDERERS
+// DISCIPLINE SELECTION
 // =====================================================================
-function renderMETracks() {
-  const grid = document.getElementById("meTrackGrid");
+function renderDisciplines() {
+  const grid = document.getElementById("discGrid");
+  if (!grid) return;
   grid.innerHTML = "";
-  Object.entries(ME_TRACKS).forEach(([key, t]) => {
+  DISCIPLINE_ORDER.forEach(key => {
+    const d = DISCIPLINES[key];
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "discBtn" + key;
+    btn.dataset.disc = key;
+    const on = state.discipline === key;
+    btn.className = "disc-btn" + (on ? (d.accent === "ae" ? " active-ae" : " active-me") : "");
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.innerHTML = `<span class="db-name">${d.name}</span><span class="db-sub">${d.sub}</span>`;
+    btn.onclick = () => setDiscipline(key);
+    grid.appendChild(btn);
+  });
+}
+
+// Switching programs keeps shared, discipline-agnostic entries (course, topic,
+// level, prerequisites, 3Cs, habits, behaviors, format, duration, typed
+// constraints, altitude, design theme) and clears discipline-specific ones
+// (track, focus areas, case hook, custom case, untouched drafted objectives,
+// generated output). Edited or locked objectives are kept verbatim and tagged.
+function setDiscipline(key, opts) {
+  opts = opts || {};
+  if (!DISCIPLINES[key]) return;
+  const prev = state.discipline;
+  const changed = prev !== key;
+  const cleared = [];
+  if (changed && !opts.silent) {
+    if (state.track) cleared.push("track");
+    if (state.subTopics.length) cleared.push("focus areas");
+    if (state.caseHook || state.caseCustom) cleared.push("case hook");
+  }
+  state.discipline = key;
+  if (changed) {
+    state.track = null;
+    state.subTopics = [];
+    state.caseHook = null;
+    state.caseCustom = "";
+    const cc = document.getElementById("caseCustom"); if (cc) cc.value = "";
+    // Workbench: drop only untouched auto-drafted skeletons from the old program.
+    const before = state.los.length;
+    state.los = state.los.filter(lo => lo.locked || lo.edited || !lo.auto);
+    const dropped = before - state.los.length;
+    if (dropped) cleared.push(`${dropped} untouched drafted objective${dropped>1?"s":""}`);
+    state.los.forEach(lo => { if (lo.disc && lo.disc !== key) lo.fromOther = true; });
+    // Generated output belongs to the old program.
+    if (state.outputLesson || state.outputCard) cleared.push("generated output");
+    state.outputLesson = ""; state.outputCard = ""; state.activeTab = "lesson";
+    const ob = document.getElementById("outputBox"); if (ob) ob.style.display = "none";
+    const mb = document.getElementById("manualBox"); if (mb) { mb.style.display = "none"; mb.innerHTML = ""; }
+  }
+  const ae = isAEAccent();
+  ["trackSection","subTopicSection","viewSection","themeSection","caseSection"].forEach(id => {
+    const el = document.getElementById(id); if (el) el.classList.toggle("ae-sec", ae);
+  });
+  document.getElementById("trackSection").style.display = "block";
+  document.getElementById("viewSection").style.display = "block";
+  document.getElementById("themeSection").style.display = "block";
+  document.getElementById("caseSection").style.display = "block";
+  document.getElementById("panelNum1").className = "panel-num" + (ae ? " ae" : "");
+  document.getElementById("panelNum5").className = "panel-num" + (ae ? " ae" : "");
+  document.getElementById("generateBtn").className = "btn " + (ae ? "ae-primary" : "primary");
+  document.getElementById("step1Next").className = "btn " + (ae ? "ae-primary" : "primary");
+  renderDisciplines();
+  renderTracks();
+  renderSubTopics();
+  renderCourseRef();
+  renderViewLevels();
+  renderThemes();
+  renderCaseChips();
+  updateConstraintHints();
+  renderLOWorkbench();
+  if (changed && !opts.silent && cleared.length) {
+    flash(`Switched to ${disc().short} · cleared ${cleared.join(", ")}`);
+  }
+}
+
+// =====================================================================
+// TRACKS & FOCUS AREAS
+// =====================================================================
+function renderTracks() {
+  const d = disc();
+  const grid = document.getElementById("trackGrid");
+  document.getElementById("trackHeader").textContent = `${d.name} — Specialization Track`;
+  grid.className = d.accent === "ae" ? "track-grid-2" : "track-grid-3";
+  grid.innerHTML = "";
+  Object.entries(d.tracks).forEach(([key, t]) => {
     const card = document.createElement("div");
-    card.className = "track-card me-card" + (state.meTrack === key ? " selected" : "");
+    card.className = "track-card " + (d.accent === "ae" ? "ae-card" : "me-card") + (state.track === key ? " selected" : "");
+    card.dataset.track = key;
     card.innerHTML = `<div class="track-icon">${t.icon}</div><div class="track-badge">${t.badge}</div><div class="track-name">${t.name}</div><div class="track-desc">${t.desc}</div>`;
     card.onclick = () => {
-      state.meTrack = state.meTrack === key ? null : key;
-      state.meSubTopics = [];
+      state.track = state.track === key ? null : key;
+      state.subTopics = [];
       state.caseHook = null;
-      renderMETracks();
-      renderMESubTopics();
-      renderCourseRef();
-      renderCaseChips();
-      updateConstraintHints();
+      renderTracks(); renderSubTopics(); renderCourseRef(); renderViewLevels(); renderCaseChips(); updateConstraintHints();
     };
     grid.appendChild(card);
   });
 }
 
-function renderMESubTopics() {
-  const section = document.getElementById("meSubTopicSection");
-  if (!state.meTrack) { section.style.display = "none"; return; }
+function renderSubTopics() {
+  const section = document.getElementById("subTopicSection");
+  const t = activeTrack();
+  if (!t) { section.style.display = "none"; return; }
   section.style.display = "block";
-  document.getElementById("meSubTopicHeader").textContent = `Technical Focus Areas — ${ME_TRACKS[state.meTrack].name}`;
-  const grid = document.getElementById("meSubTopicGrid");
+  document.getElementById("subTopicHeader").textContent = `Technical Focus Areas — ${t.name}`;
+  const grid = document.getElementById("subTopicGrid");
   grid.innerHTML = "";
-  ME_TRACKS[state.meTrack].subTopics.forEach(st => {
+  const ae = isAEAccent();
+  t.subTopics.forEach(st => {
     const chip = document.createElement("div");
-    chip.className = "chip" + (state.meSubTopics.includes(st.id) ? " selected" : "");
+    chip.className = "chip" + (ae ? " ae-chip" : "") + (state.subTopics.includes(st.id) ? " selected" : "");
+    chip.dataset.sub = st.id;
     chip.innerHTML = `<div class="chip-name">${st.name}</div><div class="chip-desc">${st.desc}</div>`;
     chip.onclick = () => {
-      const idx = state.meSubTopics.indexOf(st.id);
-      if (idx > -1) state.meSubTopics.splice(idx, 1); else state.meSubTopics.push(st.id);
-      renderMESubTopics();
+      const idx = state.subTopics.indexOf(st.id);
+      if (idx > -1) state.subTopics.splice(idx, 1); else state.subTopics.push(st.id);
+      renderSubTopics();
     };
     grid.appendChild(chip);
   });
-}
-
-// =====================================================================
-// AE TRACK RENDERERS
-// =====================================================================
-function renderAETracks() {
-  const grid = document.getElementById("aeTrackGrid");
-  grid.innerHTML = "";
-  Object.entries(AE_TRACKS).forEach(([key, t]) => {
-    const card = document.createElement("div");
-    card.className = "track-card ae-card" + (state.aeTrack === key ? " selected" : "");
-    card.innerHTML = `<div class="track-icon">${t.icon}</div><div class="track-badge">${t.badge}</div><div class="track-name">${t.name}</div><div class="track-desc">${t.desc}</div>`;
-    card.onclick = () => {
-      state.aeTrack = state.aeTrack === key ? null : key;
-      state.aeSubTopics = [];
-      state.caseHook = null;
-      renderAETracks();
-      renderCourseRef();
-      renderAESubTopics();
-      renderCaseChips();
-      updateConstraintHints();
-    };
-    grid.appendChild(card);
-  });
-}
-
-// Returns the currently selected track object for either discipline, or null.
-function activeTrack() {
-  if (state.discipline === "AE") return state.aeTrack ? AE_TRACKS[state.aeTrack] : null;
-  return state.meTrack ? ME_TRACKS[state.meTrack] : null;
 }
 
 function renderCourseRef() {
   const box = document.getElementById("courseRefBox");
   if (!box) return;
   const t = activeTrack();
-  if (!t || !t.courses) { box.innerHTML = ""; return; }
-  box.innerHTML = `<div class="ae-ref-box"><div class="rb-label">— Typical course types at each altitude: ${t.name}</div><div class="rb-levels"><div><div class="rb-lv-title">50,000 ft — Vision</div><div class="rb-courses">${t.courses["50k"].join("<br>")}</div></div><div><div class="rb-lv-title">5,000 ft — System Logic</div><div class="rb-courses">${t.courses["5k"].join("<br>")}</div></div><div><div class="rb-lv-title">50 ft — Implementation</div><div class="rb-courses">${t.courses["50ft"].join("<br>")}</div></div></div></div>`;
+  if (!t || !t.courses) {
+    box.innerHTML = `<div class="ae-ref-box"><div class="rb-label">— No track selected</div><div class="rb-courses">Your own course and topic still drive the design. Choose a track above to see typical course types at each altitude, or skip it if your course does not fit a listed track.</div></div>`;
+    return;
+  }
+  box.innerHTML = `<div class="ae-ref-box"><div class="rb-label">— Typical course types at each altitude: ${t.name}</div><div class="rb-levels"><div><div class="rb-lv-title">50,000 ft — Vision</div><div class="rb-courses">${t.courses["50k"].join("<br>")}</div></div><div><div class="rb-lv-title">5,000 ft — System Logic</div><div class="rb-courses">${t.courses["5k"].join("<br>")}</div></div><div><div class="rb-lv-title">50 ft — Implementation</div><div class="rb-courses">${t.courses["50ft"].join("<br>")}</div></div></div><div class="rb-note">Course types are recognizable families, not a required sequence. Altitude is independent of student year.</div></div>`;
 }
 
-function renderAESubTopics() {
-  const section = document.getElementById("aeSubTopicSection");
-  if (!state.aeTrack) { section.style.display = "none"; return; }
-  section.style.display = "block";
-  document.getElementById("aeSubTopicHeader").textContent = `Technical Focus Areas — ${AE_TRACKS[state.aeTrack].name}`;
-  const grid = document.getElementById("aeSubTopicGrid");
-  grid.innerHTML = "";
-  AE_TRACKS[state.aeTrack].subTopics.forEach(st => {
-    const chip = document.createElement("div");
-    chip.className = "chip ae-chip" + (state.aeSubTopics.includes(st.id) ? " selected" : "");
-    chip.innerHTML = `<div class="chip-name">${st.name}</div><div class="chip-desc">${st.desc}</div>`;
-    chip.onclick = () => {
-      const idx = state.aeSubTopics.indexOf(st.id);
-      if (idx > -1) state.aeSubTopics.splice(idx, 1); else state.aeSubTopics.push(st.id);
-      renderAESubTopics();
-    };
-    grid.appendChild(chip);
-  });
-}
-
-function renderThemes() {
-  const grid = document.getElementById("themeGrid");
-  if (!grid) return;
-  const isAE = state.discipline === "AE";
-  grid.innerHTML = "";
-  DESIGN_THEMES.forEach(m => {
-    const chip = document.createElement("div");
-    chip.className = "chip" + (isAE ? " ae-chip" : "") + (state.designTheme === m.id ? " selected" : "");
-    chip.innerHTML = `<div class="chip-name"><span class="chip-tag">${m.num}</span>${m.name}</div><div class="chip-desc">${m.desc}</div>`;
-    chip.onclick = () => { state.designTheme = state.designTheme === m.id ? null : m.id; renderThemes(); };
-    grid.appendChild(chip);
-  });
+function altitudeExample(levelId) {
+  const t = activeTrack();
+  if (t && t.altitude && t.altitude[levelId]) return t.altitude[levelId];
+  return disc().altitude[levelId];
 }
 
 function renderViewLevels() {
   const grid = document.getElementById("viewGrid");
   if (!grid) return;
   grid.innerHTML = "";
+  const d = disc(); const t = activeTrack();
   VIEW_LEVELS.forEach(vl => {
     const card = document.createElement("div");
     card.className = "vl-card" + (state.viewLevel === vl.id ? " selected" : "");
     card.dataset.lv = vl.id;
-    card.innerHTML = `<div class="vl-alt">${vl.label}</div><div class="vl-tag">${vl.tag}</div><div class="vl-desc">${vl.desc}</div>`;
+    card.innerHTML = `<div class="vl-alt">${vl.label}</div><div class="vl-tag">${vl.tag}</div><div class="vl-desc">${vl.desc}</div><div class="vl-example"><span>${t ? t.name : d.short}:</span> ${escapeHtml(altitudeExample(vl.id))}</div>`;
     card.onclick = () => { state.viewLevel = state.viewLevel === vl.id ? null : vl.id; renderViewLevels(); };
     grid.appendChild(card);
   });
 }
 
-const FALLBACK_CASES = {
-  ME:["Hyatt Regency walkway collapse (1981)","Challenger O-ring decision (1986)","Ford Pinto fuel tank cost-benefit analysis","Toyota Production System — waste as opportunity"],
-  AE:["Boeing 737 MAX (2018–2019)","Aloha Airlines Flight 243 (1988)","Columbia Shuttle re-entry (2003)","SpaceX Falcon 9 booster landing"]
-};
-
-function renderCaseChips() {
-  const grid = document.getElementById("caseChipsGrid");
+function renderThemes() {
+  const grid = document.getElementById("themeGrid");
   if (!grid) return;
-  const track = activeTrack();
-  const cases = (track && track.caseSuggestions) ? track.caseSuggestions : FALLBACK_CASES[state.discipline];
+  const d = disc(); const ae = isAEAccent();
   grid.innerHTML = "";
-  cases.forEach(c => {
-    const chip = document.createElement("span");
-    chip.className = "case-chip" + (state.caseHook === c ? " selected" : "");
-    chip.textContent = c;
-    chip.onclick = () => { state.caseHook = state.caseHook === c ? null : c; renderCaseChips(); };
+  DESIGN_THEMES.forEach(m => {
+    const chip = document.createElement("div");
+    chip.className = "chip" + (ae ? " ae-chip" : "") + (state.designTheme === m.id ? " selected" : "");
+    chip.dataset.theme = m.id;
+    chip.innerHTML = `<div class="chip-name"><span class="chip-tag">${m.num}</span>${m.name}</div><div class="chip-desc">${m.desc}</div><div class="chip-desc chip-example">In ${d.short}: ${escapeHtml(d.themes[m.id] || "")}</div>`;
+    chip.onclick = () => { state.designTheme = state.designTheme === m.id ? null : m.id; renderThemes(); };
     grid.appendChild(chip);
   });
 }
 
+function renderCaseChips() {
+  const grid = document.getElementById("caseChipsGrid");
+  if (!grid) return;
+  const t = activeTrack();
+  const cases = caseOptions();
+  document.getElementById("caseScope").textContent = t ? `Suggestions for ${t.name}` : `General ${disc().name} suggestions — choose a track for more specific hooks`;
+  grid.innerHTML = "";
+  cases.forEach((c, i) => {
+    const chip = document.createElement("span");
+    const sel = state.caseHook && state.caseHook.t === c.t;
+    chip.className = "case-chip" + (sel ? " selected" : "") + (c.h ? " hypo" : "");
+    chip.dataset.idx = i;
+    chip.innerHTML = (c.h ? `<span class="hypo-tag">Hypothetical</span>` : "") + escapeHtml(c.h ? c.t.replace(/^Hypothetical:\s*/,"") : c.t);
+    chip.title = c.q;
+    chip.onclick = () => {
+      state.caseHook = sel ? null : c;
+      if (state.caseHook) { state.caseCustom = ""; const cc = document.getElementById("caseCustom"); if (cc) cc.value = ""; }
+      renderCaseChips();
+    };
+    grid.appendChild(chip);
+  });
+  const qbox = document.getElementById("caseQuestion");
+  const sc = selectedCase();
+  if (sc && !sc.custom) {
+    qbox.style.display = "block";
+    qbox.innerHTML = `<strong>Decision to pose:</strong> ${escapeHtml(sc.q)}${sc.h ? ` <em>(Hypothetical classroom scenario — the generator will not present it as a real event.)</em>` : ""}`;
+  } else if (sc && sc.custom) {
+    qbox.style.display = "block";
+    qbox.innerHTML = `<strong>Custom hook:</strong> ${escapeHtml(sc.t)} — the generator will frame a decision around it and will not invent facts about it.`;
+  } else { qbox.style.display = "none"; qbox.innerHTML = ""; }
+}
+
+function onCaseCustomInput(el) {
+  state.caseCustom = el.value.trim();
+  if (state.caseCustom) state.caseHook = null;
+  renderCaseChips();
+}
+
 function updateConstraintHints() {
-  const disc = state.discipline;
-  const hints = disc === "ME" && state.meTrack ? ME_TRACKS[state.meTrack].constraintHints
-               : disc === "AE" && state.aeTrack ? AE_TRACKS[state.aeTrack].constraintHints : null;
-  if (!hints) return;
+  const t = activeTrack();
+  const hints = (t && t.constraintHints) ? t.constraintHints : disc().defaultHints;
   const map = {cPhysical:"physical",cEconomic:"economic",cManufacturing:"manufacturing",cTime:"time",cOther:"other"};
   Object.entries(map).forEach(([id, key]) => {
     const el = document.getElementById(id);
-    if (el && !el.value) el.placeholder = hints[key] || "";
+    if (el) el.placeholder = hints[key] || "";
   });
+  const meta = document.getElementById("constraintMeta");
+  if (meta) meta.textContent = `Real boundaries that force trade-offs · Examples shown for ${t ? t.name : disc().name} · Specify all that apply`;
 }
 
 // =====================================================================
@@ -1196,35 +2275,39 @@ function renderOutputModes() {
 // LO WORKBENCH
 // =====================================================================
 function techAnchor() {
-  const track = state.discipline==="AE" ? (state.aeTrack?AE_TRACKS[state.aeTrack]:null) : (state.meTrack?ME_TRACKS[state.meTrack]:null);
-  const subIds = state.discipline==="AE" ? state.aeSubTopics : state.meSubTopics;
-  const names = track ? subIds.map(id=>{const s=track.subTopics.find(x=>x.id===id);return s?s.name:null;}).filter(Boolean) : [];
+  const names = subTopicNames();
   if (names.length) return names[0];
-  return (document.getElementById("topic").value.trim() || state.topic || "the selected topic");
+  const t = activeTrack();
+  return (document.getElementById("topic").value.trim() || state.topic || (t ? t.name : "the selected topic"));
+}
+
+// Fills behavior templates with discipline-specific stakeholder and value language.
+function fillTemplate(tpl, V, T) {
+  const d = disc();
+  let body = tpl.replace("{V}", V.toLowerCase()).replace("{v}", V.toLowerCase()).replace(/\{T\}/g, T)
+    .replace("a non-technical stakeholder", d.stakeholder)
+    .replace("cost-per-performance terms", d.valueFrame);
+  return body.charAt(0).toLowerCase() + body.slice(1);
 }
 
 function draftLOSkeletons() {
   state.topic = document.getElementById("topic").value.trim() || state.topic;
   if (!state.behaviors.length) { alert("Select at least one EM Observable Behavior (Step 03) first — skeletons are built from your behaviors."); return; }
   const verbs = BLOOM_VERBS[state.level] || BLOOM_VERBS["Junior"];
-  const track = state.discipline==="AE" ? (state.aeTrack?AE_TRACKS[state.aeTrack]:null) : (state.meTrack?ME_TRACKS[state.meTrack]:null);
-  const subIds = state.discipline==="AE" ? state.aeSubTopics : state.meSubTopics;
-  const subNames = track ? subIds.map(id=>{const s=track.subTopics.find(x=>x.id===id);return s?s.name:null;}).filter(Boolean) : [];
+  const subNames = subTopicNames();
   state.behaviors.slice(0,4).forEach((bid,i)=>{
     const tpl = BEHAVIOR_FUSION[bid]; if (!tpl) return;
     const V = verbs[i % verbs.length];
     const T = subNames.length ? subNames[i % subNames.length] : (state.topic || "the selected topic");
-    let body = tpl.replace("{V}",V.toLowerCase()).replace("{v}",V.toLowerCase()).replace(/\{T\}/g,T);
-    body = body.charAt(0).toLowerCase() + body.slice(1);
-    const text = "Students will be able to " + body;
-    if (!state.los.some(lo=>lo.text===text)) state.los.push({text, locked:false});
+    const text = "Students will be able to " + fillTemplate(tpl, V, T);
+    if (!state.los.some(lo=>lo.text===text)) state.los.push({text, locked:false, auto:true, edited:false, disc:state.discipline});
   });
   renderLOWorkbench();
   flash("Skeletons drafted — edit, then lock the keepers");
 }
 
 function addBlankLO() {
-  state.los.push({text:"Students will be able to ", locked:false});
+  state.los.push({text:"Students will be able to ", locked:false, auto:false, edited:false, disc:state.discipline});
   renderLOWorkbench();
 }
 
@@ -1232,11 +2315,17 @@ function fusionCheck(text) {
   const t = (text||"").toLowerCase();
   if (t.replace(/students will be able to/i,"").trim().length < 12) return {cls:"parallel",label:"Empty / too short"};
   const hasEM = EM_CUES.some(c=>t.includes(c));
-  const track = state.discipline==="AE" ? (state.aeTrack?AE_TRACKS[state.aeTrack]:null) : (state.meTrack?ME_TRACKS[state.meTrack]:null);
-  const subIds = state.discipline==="AE" ? state.aeSubTopics : state.meSubTopics;
-  const allTech = (track ? subIds.map(id=>{const x=track.subTopics.find(st=>st.id===id);return x?x.name:"";}).join(" ") : "") + " " + (state.topic||"") + " " + ((document.getElementById("topic")||{}).value||"");
-  const anchorWords = allTech.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>3);
-  const hasTech = anchorWords.some(w=>t.includes(w)) || /\d/.test(t);
+  const tr = activeTrack();
+  const allTech = [
+    subTopicNames().join(" "),
+    tr ? tr.name : "",
+    state.topic || "",
+    (document.getElementById("topic")||{}).value || "",
+    (document.getElementById("courseName")||{}).value || ""
+  ].join(" ");
+  const anchorWords = allTech.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>3 && !STOP_WORDS.includes(w));
+  const vocab = disc().vocab || [];
+  const hasTech = anchorWords.some(w=>t.includes(w)) || vocab.some(v=>t.includes(v)) || /\d/.test(t);
   if (hasEM && hasTech) return {cls:"fused",label:"Fused ✓"};
   if (hasEM) return {cls:"partial",label:"Add technical anchor"};
   if (hasTech) return {cls:"partial",label:"Add EM clause"};
@@ -1254,9 +2343,11 @@ function renderLOWorkbench() {
     const fc = fusionCheck(lo.text);
     const row = document.createElement("div");
     row.className = "lo-row" + (lo.locked ? " locked" : "");
+    const otherNote = (lo.disc && lo.disc !== state.discipline)
+      ? `<span class="lo-badge partial" title="Kept unchanged when you switched programs">From ${DISCIPLINES[lo.disc] ? DISCIPLINES[lo.disc].short : lo.disc} — review</span>` : "";
     row.innerHTML = `<div class="lo-row-top">
       <span class="lo-num">LO ${String(i+1).padStart(2,"0")}${lo.locked?" · LOCKED":""}</span>
-      <span class="lo-badge ${fc.cls}" id="loBadge${i}">${fc.label}</span>
+      <span class="lo-badge ${fc.cls}" id="loBadge${i}">${fc.label}</span>${otherNote}
       <span class="lo-row-btns">
         <button class="lo-mini-btn ${lo.locked?"lock-on":""}" onclick="loToggleLock(${i})">${lo.locked?"🔒 Locked":"🔓 Lock"}</button>
         <button class="lo-mini-btn" onclick="loDelete(${i})">✕ Remove</button>
@@ -1267,6 +2358,7 @@ function renderLOWorkbench() {
 }
 
 function loEdit(i, el) {
+  if (state.los[i].text !== el.value) state.los[i].edited = true;
   state.los[i].text = el.value;
   const fc = fusionCheck(el.value);
   const badge = document.getElementById("loBadge"+i);
@@ -1278,10 +2370,11 @@ function loDelete(i) { state.los.splice(i,1); renderLOWorkbench(); }
 function loPromptBlock() {
   const los = state.los.filter(lo=>lo.text.replace(/students will be able to/i,"").trim().length>=12);
   if (!los.length) return "";
-  const lines = los.map((lo,i)=>`${i+1}. ${lo.locked?"[LOCKED — use verbatim]":"[draft — refine, keep the fusion]"} ${lo.text.trim()}`).join("\n");
+  // Locked objectives are passed exactly as typed (no trimming or rewording).
+  const lines = los.map((lo,i)=>`${i+1}. ${lo.locked?"[LOCKED — use verbatim]":"[draft — refine, keep the fusion]"} ${lo.locked ? lo.text : lo.text.trim()}`).join("\n");
   return `\n# INSTRUCTOR-AUTHORED LEARNING OBJECTIVES (from the LO Workbench)
 The instructor drafted these fused objectives. Design the activity BACKWARD from them.
-- [LOCKED] objectives are final: reproduce them verbatim in the Learning Objectives section (minor grammar polish only) and ensure the activity, rubric, and traceability matrix serve them.
+- [LOCKED] objectives are final: reproduce them verbatim, word for word, in the Learning Objectives section and ensure the activity, rubric, and traceability matrix serve them.
 - [draft] objectives may be refined for rigor and specificity, but each must remain a single fused sentence combining the same technical content and the same EM intent.
 ${lines}\n`;
 }
@@ -1310,9 +2403,8 @@ function validateStep(n) {
     state.classSize = document.getElementById("classSize").value.trim();
     state.prerequisites = document.getElementById("prerequisites").value.trim();
     if (!state.course || !state.topic || !state.level) { alert("Please fill in Course Name, Topic, and Student Level."); return false; }
-    if (state.discipline === "ME" && !state.meTrack) { alert("Please select a Mechanical Engineering Specialization Track."); return false; }
-    if (state.discipline === "AE" && !state.aeTrack) { alert("Please select an Aerospace Specialization Track."); return false; }
-    state.caseCustom = (document.getElementById("caseCustom") || {}).value || "";
+    state.caseCustom = ((document.getElementById("caseCustom") || {}).value || "").trim();
+    if (state.caseCustom) state.caseHook = null;
     return true;
   }
   if (n === 2) {
@@ -1346,7 +2438,7 @@ function validateStep(n) {
 async function generateActivity() {
   if (!validateStep(4)) return;
   setStep(5);
-  const isAE = state.discipline === "AE";
+  const isAE = isAEAccent();
   const genBox = document.getElementById("generatingBox");
   const outBox = document.getElementById("outputBox");
   const manBox = document.getElementById("manualBox");
@@ -1354,9 +2446,7 @@ async function generateActivity() {
   const spinner = document.getElementById("genSpinner");
   spinner.className = "gen-spinner" + (isAE ? " ae-spin" : "");
 
-  const msgs = isAE
-    ? ["Analyzing aerospace track…","Fusing technical + EM objectives…","Building constraint trade-offs…","Applying Field Guide scales…","Tracing objectives to assessment…"]
-    : ["Designing your hook…","Fusing technical + EM objectives…","Building constraint trade-offs…","Applying Field Guide scales…","Tracing objectives to assessment…"];
+  const msgs = [`Framing a ${disc().short} decision…`,"Fusing technical + EM objectives…","Building constraint trade-offs…","Applying Field Guide scales…","Tracing objectives to assessment…"];
   let mi = 0;
   const msgEl = document.getElementById("genMsg");
   msgEl.textContent = msgs[0];
@@ -1399,6 +2489,7 @@ async function generateActivity() {
 
 function handleOutput(text) {
   if (state.outputMode === "both") {
+    state.activeTab = "lesson";   // a fresh Both result always opens on the Lesson Plan tab
     const parts = text.split(PART_SEP);
     state.outputLesson = (parts[0]||"").trim();
     state.outputCard = (parts[1]||"").trim();
@@ -1411,7 +2502,7 @@ function handleOutput(text) {
 }
 
 function showManual(prompt, error) {
-  const isAE = state.discipline === "AE";
+  const isAE = isAEAccent();
   const box = document.getElementById("manualBox");
   box.style.display = "block";
   const errNote = error ? `<div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-mute);margin-top:6px;">${escapeHtml(String(error.message||error))}</div>` : "";
@@ -1470,10 +2561,10 @@ function renderPasted() {
 // OUTPUT RENDERING
 // =====================================================================
 function renderOutputs() {
-  const isAE = state.discipline === "AE";
+  const isAE = isAEAccent();
   const c1 = state.primary3c ? KEEN_3CS[state.primary3c].name : "—";
   const c2 = state.secondary3c ? KEEN_3CS[state.secondary3c].name : null;
-  const trackName = isAE ? (state.aeTrack ? AE_TRACKS[state.aeTrack].name : "General AE") : (state.meTrack ? ME_TRACKS[state.meTrack].name : "General ME");
+  const trackName = trackLabel();
   const habitNames = state.habits.map(hid=>{ for (const ck of Object.keys(KEEN_3CS)){ const f=KEEN_3CS[ck].habits.find(h=>h.id===hid); if(f) return f.name; } return ""; }).filter(Boolean).join(", ");
   const modeLabel = state.outputMode==="both"?"Lesson Plan + EU Card":state.outputMode==="card"?"EU Card":"Lesson Plan";
 
@@ -1484,6 +2575,7 @@ function renderOutputs() {
     <div><div class="sum-label">Topic</div><div class="sum-value">${escapeHtml(state.topic)}</div></div>
     <div><div class="sum-label">Level / Format</div><div class="sum-value">${state.level} · ${state.activityType}</div></div>
     <div><div class="sum-label">Duration</div><div class="sum-value">${escapeHtml(state.duration)}</div></div>
+    <div><div class="sum-label">Program</div><div class="sum-value" style="font-size:13px;">${disc().name}</div></div>
     <div><div class="sum-label">Track</div><div class="sum-value" style="font-size:13px;">${trackName}</div></div>
     <div><div class="sum-label">Primary 3C${c2?" / Secondary":""}</div><div class="sum-value">${c1}${c2?" · "+c2:""}</div></div>
     <div><div class="sum-label">Habits</div><div class="sum-value" style="font-size:12px;">${habitNames}</div></div>
@@ -1511,9 +2603,9 @@ function renderOutputs() {
 }
 
 function buildDocHeader(label, c1, c2, isAE) {
-  const disc = isAE ? "Aerospace Engineering" : "Mechanical Engineering";
-  const trackName = isAE ? (state.aeTrack ? AE_TRACKS[state.aeTrack].name : "") : (state.meTrack ? ME_TRACKS[state.meTrack].name : "");
-  return `<div class="doc-header"><div class="doc-eyebrow ${isAE?"ae-ey":""}">${label} · ${disc} · KEEN ${c1}${c2?" + "+c2:""}</div><div class="doc-title">${escapeHtml(state.topic)}</div><div style="font-family:'Fraunces',serif;font-style:italic;color:var(--ink-soft);">${escapeHtml(state.course)} · ${state.level} · ${state.activityType} · ${escapeHtml(state.duration)}</div><div class="doc-meta-grid"><div><div class="m-label">Primary 3C</div><div class="m-value">${c1}</div></div>${c2?`<div><div class="m-label">Secondary 3C</div><div class="m-value">${c2}</div></div>`:""}<div><div class="m-label">Track</div><div class="m-value">${trackName}</div></div><div><div class="m-label">Habits</div><div class="m-value">${state.habits.length}</div></div><div><div class="m-label">Behaviors</div><div class="m-value">${state.behaviors.length}</div></div></div></div>`;
+  const discName = disc().name;
+  const trackName = trackLabel();
+  return `<div class="doc-header"><div class="doc-eyebrow ${isAE?"ae-ey":""}">${label} · ${discName} · KEEN ${c1}${c2?" + "+c2:""}</div><div class="doc-title">${escapeHtml(state.topic)}</div><div style="font-family:'Fraunces',serif;font-style:italic;color:var(--ink-soft);">${escapeHtml(state.course)} · ${state.level} · ${state.activityType} · ${escapeHtml(state.duration)}</div><div class="doc-meta-grid"><div><div class="m-label">Primary 3C</div><div class="m-value">${c1}</div></div>${c2?`<div><div class="m-label">Secondary 3C</div><div class="m-value">${c2}</div></div>`:""}<div><div class="m-label">Track</div><div class="m-value">${trackName}</div></div><div><div class="m-label">Habits</div><div class="m-value">${state.habits.length}</div></div><div><div class="m-label">Behaviors</div><div class="m-value">${state.behaviors.length}</div></div></div></div>`;
 }
 
 function switchTab(which) {
@@ -1574,7 +2666,7 @@ function lessonPlanSections(ctx) {
   return `Output strictly in Markdown. Start directly at section 1 — no preamble.
 
 ## 1. MAIN HOOK
-Compelling, realistic engineering scenario for ${state.course}, topic "${state.topic}". Connect to real-world industry context. Create curiosity or urgency. Motivate decision-making under constraints. 1–2 short paragraphs.
+Compelling, realistic engineering scenario for ${state.course}, topic "${state.topic}". Connect to real-world context in this discipline. Create curiosity or urgency and end the hook with the decision students must make and who it matters to. If you invent a scenario (no real case supplied), label it "Hypothetical". 1–2 short paragraphs.
 
 ## 2. FUSED LEARNING OBJECTIVES (WRITE THESE FIRST — DESIGN BACKWARD FROM THEM)
 ${fusedLOSpec("4–6")}
@@ -1637,7 +2729,7 @@ function euCardSections(ctx) {
 Concise, compelling title (8–14 words) signaling the topic and EM angle.
 
 ## Course / Context Alignment
-Course name/number, level, topic area, format, duration, prerequisites, where it fits in curriculum. Mention relevant ABET student outcomes.
+Program, course name, level, topic area, format, duration, prerequisites, and where it typically fits in an undergraduate curriculum (use transferable course descriptions, not institution-specific numbers). Mention relevant ABET student outcomes.
 
 ## Overview
 2–3 sentence summary — engineering challenge and EM angle — for a faculty member deciding if this card is relevant.
@@ -1688,63 +2780,88 @@ Grouped as: **Equipment** | **Materials & Consumables** | **Software & Digital**
 5. Standard discipline-specific textbook references appropriate to ${state.topic}`;
 }
 
-// Builds the shared design-context blocks (altitude, theme, case hook) for BOTH disciplines.
-function designContextBlocks(track, trackName) {
+// Builds the shared design-context blocks (altitude, theme, case hook) for every discipline.
+function designContextBlocks() {
+  const d = disc(); const t = activeTrack();
   const themeInfo = state.designTheme ? DESIGN_THEMES.find(m=>m.id===state.designTheme) : null;
   const vlInfo = state.viewLevel ? VIEW_LEVELS.find(v=>v.id===state.viewLevel) : null;
-  const caseStudy = state.caseCustom || state.caseHook || null;
+  const sc = selectedCase();
 
-  const altitudeBlock = (vlInfo || (track && track.courses)) ? `
+  let altitudeBlock = "";
+  if (vlInfo || (t && t.courses)) {
+    altitudeBlock = `
 ## DESIGN ALTITUDE (50,000 / 5,000 / 50 ft Framework)
-${vlInfo?`**Altitude: ${vlInfo.label} — ${vlInfo.tag}**
+Altitude describes the level of reasoning, not the student's year — any student level can work at any altitude.`;
+    if (vlInfo) altitudeBlock += `
+**Altitude: ${vlInfo.label} — ${vlInfo.tag}**
 ${vlInfo.desc}
-Design the activity so students reason at this altitude: ${vlInfo.example}
-`:""}${track && track.courses ? `Typical course types at each altitude for ${trackName}:
-- 50,000 ft (Vision): ${track.courses["50k"].join("; ")}
-- 5,000 ft (System Logic): ${track.courses["5k"].join("; ")}
-- 50 ft (Implementation): ${track.courses["50ft"].join("; ")}` : ""}` : "";
+Design the activity so students reason at this altitude. ${d.name}${t?` · ${t.name}`:""} example: ${altitudeExample(vlInfo.id)}`;
+    if (t && t.courses) altitudeBlock += `
+Typical course types at each altitude for ${t.name} (recognizable families, not a required sequence):
+- 50,000 ft (Vision): ${t.courses["50k"].join("; ")}
+- 5,000 ft (System Logic): ${t.courses["5k"].join("; ")}
+- 50 ft (Implementation): ${t.courses["50ft"].join("; ")}`;
+  }
 
   const themeBlock = themeInfo ? `
 ## DESIGN CONTEXT ALIGNMENT
 This activity serves the broader instructional theme **${themeInfo.name}** — ${themeInfo.desc}
-Treat this as the larger curricular arc the activity contributes to, not a pre-existing module to reproduce. Make the connection to this theme explicit in the hook and the extension section.` : "";
+In ${d.name}, this theme looks like: ${d.themes[themeInfo.id] || ""}
+Treat this as the larger curricular arc the activity contributes to, not a pre-existing module to reproduce. Make the connection explicit in the hook and the extension section.` : "";
 
-  const caseBlock = caseStudy ? `
-## ENGINEERING CASE STUDY HOOK
-Anchor this activity in: **${caseStudy}**
-Be specific — cite actual failure modes, constraints violated, stakeholder impacts, and the engineering decisions that led to success or failure. Use the case to create urgency, not as decoration.` : "";
-
+  let caseBlock = "";
+  if (sc && sc.custom) {
+    caseBlock = `
+## ENGINEERING CASE STUDY HOOK (instructor-supplied)
+Anchor this activity in: **${sc.t}**
+Pose a concrete decision, question, or trade-off connected to the technical topic. Do not invent facts, dates, or figures about this case; where details are needed, frame them as questions students must research or as clearly labeled assumptions.`;
+  } else if (sc && sc.h) {
+    caseBlock = `
+## CASE HOOK — HYPOTHETICAL CLASSROOM SCENARIO
+Scenario: **${sc.t.replace(/^Hypothetical:\s*/,"")}**
+Decision to pose: ${sc.q}
+This scenario is INVENTED for teaching. Label it "Hypothetical" wherever it appears, and do not present it as a real event, organization, or dataset.`;
+  } else if (sc) {
+    caseBlock = `
+## ENGINEERING CASE STUDY HOOK (real case)
+Anchor this activity in: **${sc.t}**
+Decision to pose: ${sc.q}
+Use only well-established facts about this case. Do not invent numbers, quotes, or findings; where a detail is uncertain, turn it into a question students must investigate from authoritative sources (investigation reports, regulators, peer-reviewed analyses). Use the case to create urgency and to frame the decision, not as decoration.`;
+  }
   return altitudeBlock + themeBlock + caseBlock;
 }
 
 function buildPrompt(mode) {
-  const isAE = state.discipline === "AE";
-  return isAE ? buildAEPrompt(mode) : buildMEPrompt(mode);
-}
-
-function buildMEPrompt(mode) {
   const ctx = buildContext();
-  const track = ME_TRACKS[state.meTrack];
-  const trackName = track ? track.name : "General Mechanical Engineering";
-  const contextBlock = designContextBlocks(track, trackName);
-  const subTopicStr = state.meSubTopics.length ? "\n**Selected Technical Focus Areas:** " + state.meSubTopics.map(id=>{ const st=track?track.subTopics.find(s=>s.id===id):null; return st?st.name:id; }).join(", ") : "";
+  const d = disc(); const t = activeTrack();
+  const subNames = subTopicNames();
+  const subTopicStr = subNames.length ? "\n- **Selected Technical Focus Areas:** " + subNames.join(", ") : "";
+  const contextBlock = designContextBlocks();
 
-  const preamble = `You are an experienced mechanical engineering professor with expertise in ME pedagogy and KEEN Entrepreneurial Mindset Learning (EML). You design rigorous, classroom-ready learning experiences for undergraduate ME students. Your outputs are used directly by faculty.
+  const preamble = `You are ${d.perspective}, with expertise in KEEN Entrepreneurially Minded Learning (EML). You design rigorous, classroom-ready learning experiences for undergraduate ${d.name} students. Your outputs are used directly by faculty.
 
-Integrate: KEEN 3C framework, EM habits, observable behaviors, real ME engineering constraints, assessment-aligned design. Avoid generic, vague responses — be specific, actionable, implementable.`;
+Write from the perspective of ${d.name.toUpperCase()}. Keep vocabulary, examples, stakeholders, constraints, and evidence distinctly ${d.name.toLowerCase()} — do not drift into another discipline's framing.
+
+Discipline principles:
+${d.principles.map(p=>"- "+p).join("\n")}
+
+Integrate: KEEN 3C framework, EM habits, observable behaviors, real ${d.name.toLowerCase()} constraints, and assessment-aligned design. Every activity must make clear how the technical result informs a decision that matters to a specific person or group. Be specific, actionable, and implementable.`;
 
   const inputs = `# INPUTS
 - **Course:** ${state.course}
 - **Topic:** ${state.topic}
-- **Discipline:** Mechanical Engineering
-- **Track:** ${trackName}${subTopicStr}
+- **Discipline / Program:** ${d.name}
+- **Track:** ${trackLabel()}${subTopicStr}
 - **Student Level:** ${state.level}
-${state.prerequisites?`- **Prerequisites:** ${state.prerequisites}`:""}
+${state.prerequisites?`- **Prerequisites / Prior Knowledge:** ${state.prerequisites}`:"- **Prerequisites / Prior Knowledge:** not specified — assume typical preparation for this level and state your assumption"}
 ${state.classSize?`- **Class Size:** ${state.classSize}`:""}
 - **Activity Type:** ${state.activityType}
 - **Duration:** ${state.duration}
 - **Primary KEEN 3C:** ${ctx.c1.name} — ${ctx.c1.desc}
 ${ctx.c2?`- **Secondary KEEN 3C:** ${ctx.c2.name} — ${ctx.c2.desc}`:"- **Secondary KEEN 3C:** none"}
+
+**Expected technical evidence in ${d.name}:** ${d.evidence}.
+**Primary stakeholder framing:** ${d.stakeholder}, valuing ${d.valueFrame.replace(/ terms$/,"")}.
 
 **Selected Habits:**
 ${ctx.habitDetails}
@@ -1755,66 +2872,15 @@ ${ctx.behaviorDetails}
 **Field Guide Behavior Scales (source language for the 4-level rubric — Missing / Developing / Advancing / Proficient):**
 ${ctx.behaviorScales}
 ${loPromptBlock()}
-# TECHNICAL CONSTRAINTS
+# TECHNICAL CONSTRAINTS (students MUST make trade-offs based on these)
 ${ctx.constraints}
 
 ${ctx.relatedCards?`# RELATED ENGINEERINGUNLEASHED RESOURCE CARDS\n${ctx.relatedCards}\n`:""}${contextBlock}`;
 
-  if (mode === "lesson") return `${preamble}\n\n${inputs}\n# TASK — EML LESSON PLAN (MECHANICAL ENGINEERING)\n\n${lessonPlanSections(ctx)}\n\n# FINAL REQUIREMENT\nBe engineering-realistic, constraint-driven, pedagogically structured, and directly usable by ME faculty.${selfAuditBlock()}`;
-  if (mode === "card") return `${preamble}\n\n${inputs}\n# TASK — ENGINEERINGUNLEASHED CONTENT CARD\n\n${euCardSections(ctx)}\n\n# FINAL REQUIREMENT\nSelf-contained card usable by adopting faculty at any institution.${selfAuditBlock()}`;
-  return `${preamble}\n\n${inputs}\n# TASK — TWO DELIVERABLES\n\nGenerate two complete deliverables separated by the EXACT string \`${PART_SEP}\` on its own line.\n\n## PART 1 — LESSON PLAN\n${lessonPlanSections(ctx)}\n\n${PART_SEP}\n\n## PART 2 — EU CARD\n${euCardSections(ctx)}\n\nUse the EXACT separator \`${PART_SEP}\` between parts.${selfAuditBlock()}`;
-}
-
-function buildAEPrompt(mode) {
-  const ctx = buildContext();
-  const track = AE_TRACKS[state.aeTrack];
-  const trackName = track ? track.name : "General Aerospace Engineering";
-  const subTopicStr = state.aeSubTopics.length ? "\n**Selected Technical Focus Areas:** " + state.aeSubTopics.map(id=>{ const st=track?track.subTopics.find(s=>s.id===id):null; return st?st.name:id; }).join(", ") : "";
-  const contextBlock = designContextBlocks(track, trackName);
-
-  const preamble = `You are a mechanical and aerospace engineering professor with expertise in AE pedagogy and KEEN Entrepreneurial Mindset Learning (EML). You design rigorous, classroom-ready learning experiences for undergraduate aerospace engineering students.
-
-This activity is for AEROSPACE ENGINEERING — it must be distinctly aerospace in vocabulary, context, failure cases, and engineering reasoning. Do NOT drift into civil engineering or generic ME content.
-
-Integrate: KEEN 3C framework, EM habits, observable behaviors, real AE engineering constraints, assessment-aligned design. Be specific, actionable, implementable.
-
-Key AE EML principles:
-- Aerospace systems are defined by **instability + control** — they continuously fight instability to function.
-- The learning arc is: **model → simulate → understand motion → control → system thinking**.
-- Value tensions: environmental cost of emissions, dual-use technology, safety-vs-innovation, who bears risk.
-- Use AE vocabulary: flight envelope, airworthiness, factor of safety, control authority, damage tolerance, load factor.
-- Aerospace lab experiences are simulation-heavy — embrace simulation, scaled models, and failure case analysis.`;
-
-  const inputs = `# INPUTS
-- **Course:** ${state.course}
-- **Topic:** ${state.topic}
-- **Discipline:** Aerospace Engineering
-- **Track:** ${trackName}${subTopicStr}
-- **Student Level:** ${state.level}
-${state.prerequisites?`- **Prerequisites:** ${state.prerequisites}`:""}
-${state.classSize?`- **Class Size:** ${state.classSize}`:""}
-- **Activity Type:** ${state.activityType}
-- **Duration:** ${state.duration}
-- **Primary KEEN 3C:** ${ctx.c1.name} — ${ctx.c1.desc}
-${ctx.c2?`- **Secondary KEEN 3C:** ${ctx.c2.name} — ${ctx.c2.desc}`:"- **Secondary KEEN 3C:** none"}
-
-**Selected Habits:**
-${ctx.habitDetails}
-
-**Selected EM Observable Behaviors (Field Guide):**
-${ctx.behaviorDetails}
-
-**Field Guide Behavior Scales (source language for the 4-level rubric — Missing / Developing / Advancing / Proficient):**
-${ctx.behaviorScales}
-${loPromptBlock()}
-# TECHNICAL CONSTRAINTS (aerospace engineering boundaries — students MUST trade off based on these)
-${ctx.constraints}
-
-${ctx.relatedCards?`# RELATED EU RESOURCE CARDS\n${ctx.relatedCards}\n`:""}${contextBlock}`;
-
-  if (mode === "lesson") return `${preamble}\n\n${inputs}\n# TASK — EML LESSON PLAN (AEROSPACE ENGINEERING)\n\n${lessonPlanSections(ctx)}\n\n# FINAL REQUIREMENT\nBe aerospace-specific (not generic ME), constraint-driven, and directly usable by AE faculty.${selfAuditBlock()}`;
-  if (mode === "card") return `${preamble}\n\n${inputs}\n# TASK — ENGINEERINGUNLEASHED CONTENT CARD (AEROSPACE)\n\n${euCardSections(ctx)}\n\n# FINAL REQUIREMENT\nSelf-contained aerospace-specific card usable by adopting faculty at any institution.${selfAuditBlock()}`;
-  return `${preamble}\n\n${inputs}\n# TASK — TWO DELIVERABLES (AEROSPACE)\n\nGenerate two complete deliverables separated by the EXACT string \`${PART_SEP}\` on its own line.\n\n## PART 1 — LESSON PLAN\n${lessonPlanSections(ctx)}\n\n${PART_SEP}\n\n## PART 2 — EU CARD\n${euCardSections(ctx)}\n\nUse the EXACT separator \`${PART_SEP}\` between parts.${selfAuditBlock()}`;
+  const label = d.name.toUpperCase();
+  if (mode === "lesson") return `${preamble}\n\n${inputs}\n# TASK — EML LESSON PLAN (${label})\n\n${lessonPlanSections(ctx)}\n\n# FINAL REQUIREMENT\nBe ${d.name.toLowerCase()}-specific, constraint-driven, pedagogically structured, and directly usable by ${d.name} faculty.${selfAuditBlock()}`;
+  if (mode === "card") return `${preamble}\n\n${inputs}\n# TASK — ENGINEERINGUNLEASHED CONTENT CARD (${label})\n\n${euCardSections(ctx)}\n\n# FINAL REQUIREMENT\nSelf-contained ${d.name.toLowerCase()} card usable by adopting faculty at any institution.${selfAuditBlock()}`;
+  return `${preamble}\n\n${inputs}\n# TASK — TWO DELIVERABLES (${label})\n\nGenerate two complete deliverables separated by the EXACT string \`${PART_SEP}\` on its own line.\n\n## PART 1 — LESSON PLAN\n${lessonPlanSections(ctx)}\n\n${PART_SEP}\n\n## PART 2 — EU CARD\n${euCardSections(ctx)}\n\nUse the EXACT separator \`${PART_SEP}\` between parts.${selfAuditBlock()}`;
 }
 
 // =====================================================================
@@ -1906,9 +2972,8 @@ function resetAll() {
   if (!confirm("Reset all inputs and start a new activity?")) return;
   Object.assign(state, {
     discipline:"ME", course:"",topic:"",level:"",classSize:"",prerequisites:"",
-    meTrack:null, meSubTopics:[],
-    aeTrack:null, aeSubTopics:[],
-  designTheme:null, viewLevel:null, caseHook:null, caseCustom:"",
+    track:null, subTopics:[],
+    designTheme:null, viewLevel:null, caseHook:null, caseCustom:"",
     primary3c:null, secondary3c:null, selectingRole:"primary",
     habits:[], behaviors:[],
     activityType:"", duration:"",
@@ -1919,19 +2984,13 @@ function resetAll() {
   ["courseName","topic","level","classSize","prerequisites","duration","cPhysical","cEconomic","cManufacturing","cTime","cOther","caseCustom"].forEach(id=>{
     const el = document.getElementById(id); if (el) el.value="";
   });
-  setDiscipline("ME");
+  document.getElementById("outputBox").style.display = "none";
+  const mb = document.getElementById("manualBox"); mb.style.display = "none"; mb.innerHTML = "";
+  setDiscipline("ME", {silent:true});
   setRole("primary");
   update3CVisual();
   renderHabits();
   renderBehaviors();
-  renderMETracks();
-  renderMESubTopics();
-  renderAETracks();
-  renderCourseRef();
-  renderAESubTopics();
-  renderThemes();
-  renderViewLevels();
-  renderCaseChips();
   renderActivityTypes();
   renderOutputModes();
   renderLOWorkbench();
@@ -1953,22 +3012,11 @@ document.getElementById("stepper").addEventListener("click", e => {
 render3CCards();
 renderHabits();
 renderBehaviors();
-renderMETracks();
-renderMESubTopics();
-renderAETracks();
-renderCourseRef();
-renderAESubTopics();
-renderThemes();
-renderViewLevels();
-renderCaseChips();
 renderActivityTypes();
 renderOutputModes();
-renderLOWorkbench();
-
-// Apply the default discipline through the same path a tab click uses, so the
-// shared design-context sections (Design Altitude, Design Context Alignment,
-// Case Study Hook) are visible on first load without requiring a click.
-setDiscipline("ME");
+// Apply the default program through the same path a click uses, so every
+// Course Setup section is visible on first load without extra clicks.
+setDiscipline("ME", {silent:true});
 </script>
 </body>
 </html>
